@@ -157,21 +157,21 @@ const ManagerGamePage = () => {
         onOpenChange={setShowPreGameMenu}
       >
         <AlertDialog.Portal>
-          <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity" />
+          <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/60 transition-opacity" />
           <AlertDialog.Content
             aria-describedby={undefined}
-            className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl outline-none"
+            className="border-line bg-panel fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border shadow-2xl outline-none"
           >
-            <div className="flex shrink-0 items-center gap-2.5 border-b border-gray-100 px-4 py-3 sm:px-6">
-              <Settings className="size-6 text-indigo-600" />
-              <AlertDialog.Title className="text-xl font-bold text-gray-900">
+            <div className="border-line flex shrink-0 items-center gap-2.5 border-b px-4 py-3 sm:px-6">
+              <Settings className="text-accent-ink size-6" />
+              <AlertDialog.Title className="text-foreground text-xl font-bold">
                 Pre-Game Settings
               </AlertDialog.Title>
             </div>
 
             <div className="min-h-0 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
               <div>
-                <label className="mb-3 block text-sm font-semibold text-gray-700">
+                <label className="text-foreground mb-3 block text-sm font-semibold">
                   Game Mode
                 </label>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -181,22 +181,22 @@ const ManagerGamePage = () => {
                     onClick={() => setGameMode("classic")}
                     className={`relative flex flex-col items-start rounded-xl border p-3 text-left transition-all ${
                       gameMode === "classic"
-                        ? "border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-600/20"
-                        : "border-gray-200 hover:border-gray-300 hover:bg-gray-50/50"
+                        ? "border-primary bg-mode-selected ring-primary/20 ring-2"
+                        : "border-line hover:border-line hover:bg-canvas/50"
                     }`}
                   >
                     <div className="mb-1 flex w-full items-center justify-between">
-                      <div className="flex items-center gap-1.5 font-bold text-gray-900">
+                      <div className="text-foreground flex items-center gap-1.5 font-bold">
                         <Zap
-                          className={`size-4 ${gameMode === "classic" ? "text-indigo-600" : "text-gray-400"}`}
+                          className={`size-4 ${gameMode === "classic" ? "text-accent-ink" : "text-muted"}`}
                         />
                         Classic Mode
                       </div>
                       {gameMode === "classic" && (
-                        <Check className="size-4 text-indigo-600" />
+                        <Check className="text-accent-ink size-4" />
                       )}
                     </div>
-                    <span className="text-xs leading-normal text-gray-500">
+                    <span className="text-muted text-xs leading-normal">
                       Faster answers get higher scores. Speed and accuracy
                       matter!
                     </span>
@@ -208,22 +208,22 @@ const ManagerGamePage = () => {
                     onClick={() => setGameMode("accuracy")}
                     className={`relative flex flex-col items-start rounded-xl border p-3 text-left transition-all ${
                       gameMode === "accuracy"
-                        ? "border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-600/20"
-                        : "border-gray-200 hover:border-gray-300 hover:bg-gray-50/50"
+                        ? "border-primary bg-mode-selected ring-primary/20 ring-2"
+                        : "border-line hover:border-line hover:bg-canvas/50"
                     }`}
                   >
                     <div className="mb-1 flex w-full items-center justify-between">
-                      <div className="flex items-center gap-1.5 font-bold text-gray-900">
+                      <div className="text-foreground flex items-center gap-1.5 font-bold">
                         <Trophy
-                          className={`size-4 ${gameMode === "accuracy" ? "text-indigo-600" : "text-gray-400"}`}
+                          className={`size-4 ${gameMode === "accuracy" ? "text-accent-ink" : "text-muted"}`}
                         />
                         Accuracy Mode
                       </div>
                       {gameMode === "accuracy" && (
-                        <Check className="size-4 text-indigo-600" />
+                        <Check className="text-accent-ink size-4" />
                       )}
                     </div>
-                    <span className="text-xs leading-normal text-gray-500">
+                    <span className="text-muted text-xs leading-normal">
                       Flat score (1000 pts) per correct answer. Same rank for
                       matching scores.
                     </span>
@@ -232,20 +232,20 @@ const ManagerGamePage = () => {
               </div>
 
               <div>
-                <label className="mb-3 block text-sm font-semibold text-gray-700">
+                <label className="text-foreground mb-3 block text-sm font-semibold">
                   Additional Options
                 </label>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <label className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border border-gray-200 p-2.5 select-none hover:bg-indigo-50/20 sm:flex-col sm:items-stretch">
+                  <label className="border-line hover:bg-panel-hover/50 flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border p-2.5 select-none sm:flex-col sm:items-stretch">
                     <div className="flex items-start gap-3">
-                      <div className="shrink-0 rounded-lg bg-indigo-50 p-2">
-                        <Shuffle className="size-4 text-indigo-600" />
+                      <div className="bg-accent-soft shrink-0 rounded-lg p-2">
+                        <Shuffle className="text-on-accent size-4" />
                       </div>
                       <div>
-                        <div className="text-sm leading-tight font-semibold text-gray-900">
+                        <div className="text-foreground text-sm leading-tight font-semibold">
                           Shuffle questions
                         </div>
-                        <div className="mt-1 text-xs leading-snug text-gray-500">
+                        <div className="text-muted mt-1 text-xs leading-snug">
                           Play questions in a randomized sequence
                         </div>
                       </div>
@@ -255,21 +255,21 @@ const ManagerGamePage = () => {
                         type="checkbox"
                         checked={shuffleQuestions}
                         onChange={(e) => setShuffleQuestions(e.target.checked)}
-                        className="size-4.5 cursor-pointer rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        className="border-line text-accent-ink focus:ring-primary size-4.5 cursor-pointer rounded"
                       />
                     </div>
                   </label>
 
-                  <label className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border border-gray-200 p-2.5 select-none hover:bg-indigo-50/20 sm:flex-col sm:items-stretch">
+                  <label className="border-line hover:bg-panel-hover/50 flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border p-2.5 select-none sm:flex-col sm:items-stretch">
                     <div className="flex items-start gap-3">
-                      <div className="shrink-0 rounded-lg bg-indigo-50 p-2">
-                        <Timer className="size-4 text-indigo-600" />
+                      <div className="bg-accent-soft shrink-0 rounded-lg p-2">
+                        <Timer className="text-on-accent size-4" />
                       </div>
                       <div>
-                        <div className="text-sm leading-tight font-semibold text-gray-900">
+                        <div className="text-foreground text-sm leading-tight font-semibold">
                           Double time
                         </div>
-                        <div className="mt-1 text-xs leading-snug text-gray-500">
+                        <div className="text-muted mt-1 text-xs leading-snug">
                           Provide twice the normal duration for each question
                         </div>
                       </div>
@@ -279,21 +279,21 @@ const ManagerGamePage = () => {
                         type="checkbox"
                         checked={doubleTime}
                         onChange={(e) => setDoubleTime(e.target.checked)}
-                        className="size-4.5 cursor-pointer rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        className="border-line text-accent-ink focus:ring-primary size-4.5 cursor-pointer rounded"
                       />
                     </div>
                   </label>
 
-                  <label className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border border-gray-200 p-2.5 select-none hover:bg-indigo-50/20 sm:flex-col sm:items-stretch">
+                  <label className="border-line hover:bg-panel-hover/50 flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border p-2.5 select-none sm:flex-col sm:items-stretch">
                     <div className="flex items-start gap-3">
-                      <div className="shrink-0 rounded-lg bg-indigo-50 p-2">
-                        <Shuffle className="size-4 text-indigo-600" />
+                      <div className="bg-accent-soft shrink-0 rounded-lg p-2">
+                        <Shuffle className="text-on-accent size-4" />
                       </div>
                       <div>
-                        <div className="text-sm leading-tight font-semibold text-gray-900">
+                        <div className="text-foreground text-sm leading-tight font-semibold">
                           Shuffle options
                         </div>
-                        <div className="mt-1 text-xs leading-snug text-gray-500">
+                        <div className="text-muted mt-1 text-xs leading-snug">
                           Randomize the order of answers/options for players
                         </div>
                       </div>
@@ -303,21 +303,21 @@ const ManagerGamePage = () => {
                         type="checkbox"
                         checked={shuffleAnswers}
                         onChange={(e) => setShuffleAnswers(e.target.checked)}
-                        className="size-4.5 cursor-pointer rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        className="border-line text-accent-ink focus:ring-primary size-4.5 cursor-pointer rounded"
                       />
                     </div>
                   </label>
 
-                  <label className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border border-gray-200 p-2.5 select-none hover:bg-indigo-50/20 sm:flex-col sm:items-stretch">
+                  <label className="border-line hover:bg-panel-hover/50 flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border p-2.5 select-none sm:flex-col sm:items-stretch">
                     <div className="flex items-start gap-3">
-                      <div className="shrink-0 rounded-lg bg-indigo-50 p-2">
-                        <EyeOff className="size-4 text-indigo-600" />
+                      <div className="bg-accent-soft shrink-0 rounded-lg p-2">
+                        <EyeOff className="text-on-accent size-4" />
                       </div>
                       <div>
-                        <div className="text-sm leading-tight font-semibold text-gray-900">
+                        <div className="text-foreground text-sm leading-tight font-semibold">
                           Hide questions
                         </div>
-                        <div className="mt-1 text-xs leading-snug text-gray-500">
+                        <div className="text-muted mt-1 text-xs leading-snug">
                           Players see only color option buttons without question
                           text
                         </div>
@@ -328,7 +328,7 @@ const ManagerGamePage = () => {
                         type="checkbox"
                         checked={hideTextOnClient}
                         onChange={(e) => setHideTextOnClient(e.target.checked)}
-                        className="size-4.5 cursor-pointer rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        className="border-line text-accent-ink focus:ring-primary size-4.5 cursor-pointer rounded"
                       />
                     </div>
                   </label>
@@ -336,11 +336,11 @@ const ManagerGamePage = () => {
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-gray-100 px-4 py-2 sm:px-6">
+            <div className="border-line flex shrink-0 flex-wrap justify-end gap-2 border-t px-4 py-2 sm:px-6">
               <AlertDialog.Cancel asChild>
                 <button
                   type="button"
-                  className="min-h-11 rounded-lg bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200"
+                  className="bg-panel-muted text-foreground hover:bg-panel-hover min-h-11 rounded-lg px-4 py-2 text-sm font-semibold"
                 >
                   Cancel
                 </button>
@@ -348,7 +348,7 @@ const ManagerGamePage = () => {
               <button
                 type="button"
                 onClick={confirmStartGame}
-                className="min-h-11 rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-md hover:bg-indigo-700"
+                className="bg-primary text-on-primary hover:bg-primary min-h-11 rounded-lg px-5 py-2 text-sm font-semibold shadow-md"
               >
                 Start Game
               </button>

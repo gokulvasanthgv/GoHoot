@@ -151,15 +151,15 @@ const PlayerDashboard = () => {
   }
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-gray-50/90 shadow-xl backdrop-blur-md">
-      <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-6 py-4">
+    <div className="bg-canvas/90 mx-auto flex h-full w-full max-w-lg flex-col overflow-hidden rounded-2xl shadow-xl">
+      <div className="border-line bg-panel flex shrink-0 items-center justify-between border-b px-6 py-4">
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-gray-800">GoHoot</h1>
+          <h1 className="text-foreground text-xl font-bold">GoHoot</h1>
           <div className="mt-0.5 flex items-center gap-2">
-            <span className="text-xs font-medium text-gray-500">
+            <span className="text-muted text-xs font-medium">
               {user?.username}
             </span>
-            <span className="text-primary bg-primary/10 inline-block rounded-full px-1.5 py-0.5 text-[10px] font-bold capitalize">
+            <span className="text-accent-ink bg-primary/10 inline-block rounded-full px-1.5 py-0.5 text-[10px] font-bold capitalize">
               {user?.role}
             </span>
           </div>
@@ -168,7 +168,7 @@ const PlayerDashboard = () => {
           {user && user.role !== "quizzer" && (
             <button
               onClick={() => navigate({ to: "/manager/config" })}
-              className="flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-200"
+              className="bg-panel-muted text-muted hover:bg-panel-hover flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition"
             >
               <LayoutDashboard className="size-3.5" />
               {t("manager:configurationsTitle") || "Host Panel"}
@@ -176,7 +176,7 @@ const PlayerDashboard = () => {
           )}
           <button
             onClick={handleLogout}
-            className="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600"
+            className="text-muted hover:bg-panel-muted hover:text-muted rounded-lg p-2 transition"
             title="Logout"
           >
             <LogOut className="size-4.5" />
@@ -184,13 +184,13 @@ const PlayerDashboard = () => {
         </div>
       </div>
 
-      <div className="flex shrink-0 border-b border-gray-100 bg-gray-100/50 p-1">
+      <div className="border-line bg-panel-muted/50 flex shrink-0 border-b p-1">
         <button
           onClick={() => setActiveTab("join")}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-center text-sm font-semibold transition-all ${
             activeTab === "join"
-              ? "bg-white text-gray-800 shadow-sm"
-              : "text-gray-400 hover:text-gray-600"
+              ? "bg-panel text-foreground shadow-sm"
+              : "text-muted hover:text-muted"
           }`}
         >
           <Play className="size-4" />
@@ -200,8 +200,8 @@ const PlayerDashboard = () => {
           onClick={() => setActiveTab("performance")}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-center text-sm font-semibold transition-all ${
             activeTab === "performance"
-              ? "bg-white text-gray-800 shadow-sm"
-              : "text-gray-400 hover:text-gray-600"
+              ? "bg-panel text-foreground shadow-sm"
+              : "text-muted hover:text-muted"
           }`}
         >
           <Award className="size-4" />
@@ -211,8 +211,8 @@ const PlayerDashboard = () => {
           onClick={() => setActiveTab("profile")}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-center text-sm font-semibold transition-all ${
             activeTab === "profile"
-              ? "bg-white text-gray-800 shadow-sm"
-              : "text-gray-400 hover:text-gray-600"
+              ? "bg-panel text-foreground shadow-sm"
+              : "text-muted hover:text-muted"
           }`}
         >
           <User className="size-4" />
@@ -231,8 +231,8 @@ const PlayerDashboard = () => {
               transition={{ duration: 0.2 }}
               className="flex h-full flex-col items-center justify-center gap-4"
             >
-              <Card className="w-full max-w-sm border border-gray-100 p-6 shadow-md">
-                <p className="mb-4 text-center font-bold text-gray-600">
+              <Card className="border-line w-full max-w-sm border p-6 shadow-md">
+                <p className="text-muted mb-4 text-center font-bold">
                   {t("game:pinLabel") || "Enter Game PIN to join live session"}
                 </p>
                 <PinInput value={invitation} onChange={setInvitation} />
@@ -257,14 +257,14 @@ const PlayerDashboard = () => {
               {attendedQuizzes.map((quiz) => (
                 <div
                   key={quiz.id}
-                  className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition duration-200 hover:shadow-md"
+                  className="border-line bg-panel overflow-hidden rounded-xl border shadow-sm transition duration-200 hover:shadow-md"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 p-4">
                     <div className="min-w-0 flex-1">
-                      <h3 className="truncate font-bold text-gray-800">
+                      <h3 className="text-foreground truncate font-bold">
                         {quiz.subject}
                       </h3>
-                      <div className="mt-1 flex items-center gap-2 text-xs font-medium text-gray-400">
+                      <div className="text-muted mt-1 flex items-center gap-2 text-xs font-medium">
                         <History className="size-3.5" />
                         <span>{formatDate(quiz.date)}</span>
                         <span>•</span>
@@ -276,27 +276,25 @@ const PlayerDashboard = () => {
 
                     <div className="flex shrink-0 items-center gap-4">
                       <div className="text-right">
-                        <p className="text-xs font-semibold text-gray-400">
+                        <p className="text-muted text-xs font-semibold">
                           Score
                         </p>
-                        <p className="text-sm font-bold text-gray-700">
+                        <p className="text-foreground text-sm font-bold">
                           {quiz.points} pts
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs font-semibold text-gray-400">
-                          Rank
-                        </p>
-                        <p className="text-primary text-sm font-bold">
+                        <p className="text-muted text-xs font-semibold">Rank</p>
+                        <p className="text-accent-ink text-sm font-bold">
                           #{quiz.rank}/{quiz.totalPlayers}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:border-l sm:border-gray-100 sm:pl-3">
+                    <div className="sm:border-line flex w-full items-center justify-end gap-2 sm:w-auto sm:border-l sm:pl-3">
                       <button
                         onClick={() => handleOpenReport(quiz.id)}
-                        className="flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-600 transition hover:bg-indigo-100"
+                        className="bg-accent-soft text-on-accent hover:bg-accent-soft flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition"
                       >
                         <Award className="size-3" />
                         Report
@@ -320,7 +318,7 @@ const PlayerDashboard = () => {
                             expandedQuizId === quiz.id ? null : quiz.id,
                           )
                         }
-                        className="rounded-lg p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600"
+                        className="text-muted hover:bg-panel-muted hover:text-muted rounded-lg p-1.5 transition"
                       >
                         {expandedQuizId === quiz.id ? (
                           <ChevronUp className="size-4" />
@@ -338,28 +336,28 @@ const PlayerDashboard = () => {
                         animate={{ height: "auto" }}
                         exit={{ height: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="overflow-hidden border-t border-gray-100 bg-gray-50/50"
+                        className="border-line bg-canvas/50 overflow-hidden border-t"
                       >
                         <div className="space-y-3 p-4">
-                          <p className="mb-2 flex items-center gap-1 text-xs font-bold tracking-wider text-gray-400 uppercase">
+                          <p className="text-muted mb-2 flex items-center gap-1 text-xs font-bold tracking-wider uppercase">
                             <Info className="size-3.5" />
                             Question Breakdown
                           </p>
                           {quiz.questions.map((q, idx) => (
                             <div
                               key={idx}
-                              className="flex items-start gap-3 rounded-lg border border-gray-100 bg-white p-3"
+                              className="border-line bg-panel flex items-start gap-3 rounded-lg border p-3"
                             >
-                              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-bold text-gray-500">
+                              <span className="bg-panel-muted text-muted mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold">
                                 {idx + 1}
                               </span>
                               <div className="min-w-0 flex-1">
-                                <p className="text-sm leading-snug font-semibold text-gray-700">
+                                <p className="text-foreground text-sm leading-snug font-semibold">
                                   {q.question}
                                 </p>
-                                <p className="mt-1 truncate text-xs text-gray-400">
+                                <p className="text-muted mt-1 truncate text-xs">
                                   Your selection:{" "}
-                                  <span className="font-semibold text-gray-600">
+                                  <span className="text-muted font-semibold">
                                     {q.selectedAnswers &&
                                     q.selectedAnswers.length > 0
                                       ? q.selectedAnswers
@@ -390,11 +388,11 @@ const PlayerDashboard = () => {
 
               {attendedQuizzes.length === 0 && (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <Award className="mb-3 size-12 text-gray-200" />
-                  <p className="font-medium text-gray-500">
+                  <Award className="text-muted mb-3 size-12" />
+                  <p className="text-muted font-medium">
                     No attended quizzes yet
                   </p>
-                  <p className="mt-1 text-xs text-gray-400">
+                  <p className="text-muted mt-1 text-xs">
                     Join live rooms or complete private sessions
                   </p>
                 </div>
@@ -409,42 +407,42 @@ const PlayerDashboard = () => {
               transition={{ duration: 0.2 }}
               className="flex h-full flex-col items-center justify-center gap-4"
             >
-              <Card className="w-full max-w-sm rounded-xl border border-gray-100 bg-white p-6 shadow-md">
-                <h3 className="mb-4 text-center text-lg font-bold text-gray-800">
+              <Card className="border-line bg-panel w-full max-w-sm rounded-xl border p-6 shadow-md">
+                <h3 className="text-foreground mb-4 text-center text-lg font-bold">
                   Change Password
                 </h3>
                 <div className="space-y-4">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-gray-500">
+                    <label className="text-muted mb-1 block text-xs font-semibold">
                       Current Password
                     </label>
                     <input
                       type="password"
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
-                      className="focus:ring-primary/20 focus:border-primary w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:ring-2 focus:outline-none"
+                      className="focus:ring-primary/20 focus:border-primary border-line w-full rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-gray-500">
+                    <label className="text-muted mb-1 block text-xs font-semibold">
                       New Password
                     </label>
                     <input
                       type="password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="focus:ring-primary/20 focus:border-primary w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:ring-2 focus:outline-none"
+                      className="focus:ring-primary/20 focus:border-primary border-line w-full rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-gray-500">
+                    <label className="text-muted mb-1 block text-xs font-semibold">
                       Confirm New Password
                     </label>
                     <input
                       type="password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="focus:ring-primary/20 focus:border-primary w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:ring-2 focus:outline-none"
+                      className="focus:ring-primary/20 focus:border-primary border-line w-full rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                     />
                   </div>
                   <Button

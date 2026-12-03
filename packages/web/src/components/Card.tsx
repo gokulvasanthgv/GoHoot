@@ -10,7 +10,7 @@ const Card = ({ children, className, ...props }: Props) => (
   <div
     className={twMerge(
       clsx(
-        "z-10 flex w-full max-w-80 flex-col rounded-xl bg-white p-4 shadow-sm",
+        "border-line/50 bg-panel text-foreground z-10 flex w-full max-w-80 flex-col rounded-3xl border p-4 shadow-sm",
         className,
       ),
     )}

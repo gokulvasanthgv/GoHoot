@@ -24,8 +24,49 @@ const login = async (page: Page) => {
 
 test("signed login and user controls fit desktop, tablet, and mobile", async ({
   page,
-}) => {
+}, testInfo) => {
   await login(page)
+  await page.getByRole("button", { name: "Quizz", exact: true }).click()
+  const search = page.getByRole("textbox", {
+    name: "Search quizzes",
+    exact: true,
+  })
+  await search.fill("no-matching-quiz")
+  await expect(
+    page.getByText("No quizzes match this search.", { exact: true }),
+  ).toBeVisible()
+  await search.fill("live compatibility")
+  await expect(page.getByRole("button", { name: /^Edit quiz / })).toHaveCount(1)
+  await search.clear()
+  for (const theme of ["light", "dark"]) {
+    await page
+      .getByRole("combobox", { name: "Appearance", exact: true })
+      .selectOption(theme)
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
+    await expect(
+      page
+        .getByRole("navigation", { name: "Configurations", exact: true })
+        .getByRole("button", { name: "Quizz", exact: true }),
+    ).toBeInViewport({ ratio: 1 })
+    await page.evaluate(async () => {
+      await new Promise(requestAnimationFrame)
+      await new Promise(requestAnimationFrame)
+    })
+    const nav = page.getByRole("navigation", {
+      name: "Configurations",
+      exact: true,
+    })
+    await nav
+      .getByRole("button", { name: "Quizz", exact: true })
+      .click({ trial: true })
+    await page.screenshot({
+      path: testInfo.outputPath(`library-${theme}.png`),
+      animations: "disabled",
+    })
+  }
+  await page
+    .getByRole("combobox", { name: "Appearance", exact: true })
+    .selectOption("system")
   await page.getByRole("button", { name: "Users", exact: true }).click()
   for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 })

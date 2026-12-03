@@ -51,7 +51,7 @@ const Slide = ({ data: { question, text, media } }: Props) => {
         <QuestionMode type="slide" />
         <QuestionHeading
           question={question}
-          className="conductor-compact:rounded-xl conductor-compact:bg-black/35 conductor-compact:p-3 w-full shrink-0"
+          className="conductor-compact:rounded-xl conductor-compact:bg-transparent conductor-compact:p-3 w-full shrink-0"
         />
 
         <div
@@ -85,7 +85,7 @@ const Slide = ({ data: { question, text, media } }: Props) => {
           {text && (
             <div
               className={clsx(
-                "game-slide-text conductor-compact:max-h-none conductor-compact:basis-auto conductor-compact:overflow-visible conductor-compact:p-3 min-h-0 flex-1 overflow-y-auto rounded-2xl border border-white/20 bg-black/40 p-4 text-center leading-relaxed font-semibold text-white shadow-xl backdrop-blur-md sm:p-6 md:p-8",
+                "game-slide-text conductor-compact:max-h-none conductor-compact:basis-auto conductor-compact:overflow-visible conductor-compact:p-3 border-line/60 bg-panel/90 text-foreground min-h-0 flex-1 overflow-y-auto rounded-2xl border p-4 text-center leading-relaxed font-semibold shadow-xl sm:p-6 md:p-8",
                 isLandscape
                   ? "max-h-[25dvh] w-full max-w-4xl sm:max-h-[35dvh]"
                   : "flex max-h-[35dvh] w-full items-center-safe justify-center-safe md:max-h-full",

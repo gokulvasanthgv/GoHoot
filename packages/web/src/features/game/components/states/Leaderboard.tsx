@@ -76,7 +76,7 @@ const Leaderboard = ({
           <select
             id="previous-questions-select"
             aria-label={t("game:goToQuestion")}
-            className="focus:ring-primary conductor-compact:min-h-11 conductor-compact:px-2 conductor-compact:text-base max-w-[min(100%,36rem)] min-w-0 cursor-pointer rounded-lg border border-gray-700 bg-gray-800 px-4 py-2 text-xl font-bold text-white focus:ring-2 focus:outline-none"
+            className="focus:ring-primary conductor-compact:min-h-11 conductor-compact:px-2 conductor-compact:text-base border-line bg-solid max-w-[min(100%,36rem)] min-w-0 cursor-pointer rounded-lg border px-4 py-2 text-xl font-bold text-white focus:ring-2 focus:outline-none"
             value=""
             onChange={(e) => {
               const val = e.target.value
@@ -101,7 +101,7 @@ const Leaderboard = ({
           </select>
         </div>
       )}
-      <h2 className="conductor-compact:mb-2 conductor-compact:text-[clamp(1.5rem,5vw,2.5rem)] mb-4 shrink-0 text-center text-4xl font-extrabold text-white drop-shadow-md sm:text-5xl md:text-6xl">
+      <h2 className="conductor-compact:mb-2 conductor-compact:text-[clamp(1.5rem,5vw,2.5rem)] text-foreground mb-4 shrink-0 text-center text-4xl font-extrabold sm:text-5xl md:text-6xl">
         {t("game:leaderboard")}
       </h2>
       <div className="conductor-compact:gap-2 flex min-h-0 w-full max-w-3xl shrink flex-col justify-center gap-3">
@@ -127,7 +127,7 @@ const Leaderboard = ({
                   damping: 25,
                 },
               }}
-              className="bg-primary conductor-compact:rounded-xl conductor-compact:bg-slate-950 conductor-compact:px-3 conductor-compact:py-2 conductor-compact:text-base flex w-full items-center justify-between gap-2 rounded-2xl px-6 py-3.5 text-2xl font-extrabold text-white shadow-lg sm:text-3xl md:text-4xl"
+              className="bg-primary conductor-compact:rounded-xl conductor-compact:bg-primary conductor-compact:px-3 conductor-compact:py-2 conductor-compact:text-base text-on-primary flex w-full items-center justify-between gap-2 rounded-2xl px-6 py-3.5 text-2xl font-extrabold shadow-lg sm:text-3xl md:text-4xl"
             >
               <span className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere] drop-shadow-md">
                 {username}

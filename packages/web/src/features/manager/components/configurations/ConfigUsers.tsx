@@ -62,14 +62,14 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
         {users?.map((u) => (
           <li
             key={u.id}
-            className="min-w-0 rounded-xl border border-gray-200 bg-white"
+            className="border-line bg-panel min-w-0 rounded-xl border"
           >
             <div className="grid min-w-0 gap-4 p-4 @3xl:grid-cols-[minmax(12rem,1fr)_minmax(0,30rem)] @3xl:items-center">
               <div className="min-w-0">
-                <p className="text-base font-semibold [overflow-wrap:anywhere] text-gray-800 sm:text-lg">
+                <p className="text-foreground text-base font-semibold [overflow-wrap:anywhere] sm:text-lg">
                   {u.username}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                <p className="text-muted mt-1 text-xs leading-relaxed">
                   Created:{" "}
                   <time dateTime={u.createdAt}>
                     {new Date(u.createdAt).toLocaleDateString()}
@@ -81,7 +81,7 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
                 <div className="col-span-2 min-w-0 sm:w-40">
                   <label
                     htmlFor={`role-${u.id}`}
-                    className="mb-1 block text-xs font-medium text-gray-500"
+                    className="text-muted mb-1 block text-xs font-medium"
                   >
                     Role
                   </label>
@@ -95,7 +95,7 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
                     onChange={(e) =>
                       handleRoleChange(u.id, e.target.value as User["role"])
                     }
-                    className="focus-visible:outline-primary min-h-11 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-base font-medium text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-gray-50 disabled:text-gray-500"
+                    className="focus-visible:outline-primary border-line bg-panel text-foreground disabled:bg-canvas disabled:text-muted min-h-11 w-full min-w-0 rounded-lg border px-3 py-2 text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <option value="admin">Admin</option>
                     <option value="quizmaster">Quizmaster</option>
@@ -108,7 +108,7 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
                   <>
                     <button
                       onClick={() => onOpenQuizzes?.(u.id, u.username)}
-                      className="bg-primary/10 hover:bg-primary/20 focus-visible:outline-primary min-h-11 min-w-0 rounded-lg px-3 py-2 text-sm leading-5 font-semibold text-amber-800 transition focus-visible:outline-2 focus-visible:outline-offset-2"
+                      className="bg-accent-soft hover:bg-accent-soft focus-visible:outline-primary text-on-accent min-h-11 min-w-0 rounded-lg px-3 py-2 text-sm leading-5 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       Open Quizzes
                     </button>
@@ -121,7 +121,7 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
                       }}
                       aria-expanded={resettingUserId === u.id}
                       aria-controls={`reset-password-${u.id}`}
-                      className="focus-visible:outline-primary min-h-11 min-w-0 rounded-lg bg-indigo-50 px-3 py-2 text-sm leading-5 font-semibold text-indigo-600 transition hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+                      className="focus-visible:outline-primary bg-accent-soft text-on-accent hover:bg-accent-soft min-h-11 min-w-0 rounded-lg px-3 py-2 text-sm leading-5 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       Reset Password
                     </button>
@@ -161,9 +161,9 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
                   event.preventDefault()
                   handleAdminResetPassword(u.id)
                 }}
-                className="grid min-w-0 grid-cols-2 gap-3 rounded-b-xl border-t border-gray-100 bg-gray-50/50 p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end"
+                className="border-line bg-canvas/50 grid min-w-0 grid-cols-2 gap-3 rounded-b-xl border-t p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end"
               >
-                <label className="col-span-2 min-w-0 text-sm font-medium text-gray-700 sm:col-span-1">
+                <label className="text-foreground col-span-2 min-w-0 text-sm font-medium sm:col-span-1">
                   New password (min 8 characters)
                   <input
                     type="password"
@@ -172,7 +172,7 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="focus-visible:outline-primary mt-2 block min-h-11 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2"
+                    className="focus-visible:outline-primary border-line bg-panel mt-2 block min-h-11 w-full min-w-0 rounded-lg border px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2"
                   />
                 </label>
                 <button
@@ -187,7 +187,7 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
                     setResettingUserId(null)
                     setNewPassword("")
                   }}
-                  className="focus-visible:outline-primary min-h-11 rounded-lg bg-gray-200 px-4 py-2 text-sm font-bold text-gray-700 transition hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="focus-visible:outline-primary bg-panel-hover text-foreground hover:bg-panel-hover min-h-11 rounded-lg px-4 py-2 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   Cancel
                 </button>
@@ -198,9 +198,7 @@ const ConfigUsers = ({ onOpenQuizzes }: Props) => {
       </ul>
 
       {(!users || users.length === 0) && (
-        <p className="my-8 text-center text-gray-500">
-          No registered users found
-        </p>
+        <p className="text-muted my-8 text-center">No registered users found</p>
       )}
     </div>
   )

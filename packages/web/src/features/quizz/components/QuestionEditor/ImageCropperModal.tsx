@@ -442,23 +442,23 @@ const ImageCropperModal = ({
 
   // Render via React Portal to body so it sits outside stack contexts and overlays options
   return createPortal(
-    <div className="animate-in fade-in fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-2 backdrop-blur-md duration-200 sm:p-4">
+    <div className="animate-in fade-in fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-2 duration-200 sm:p-4">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="image-cropper-title"
-        className="animate-in zoom-in-95 relative flex max-h-[calc(100dvh-1rem)] w-full max-w-3xl flex-col overflow-y-auto overscroll-contain rounded-2xl border border-gray-100 bg-white shadow-2xl duration-200 sm:max-h-[calc(100dvh-2rem)]"
+        className="animate-in zoom-in-95 border-line bg-panel relative flex max-h-[calc(100dvh-1rem)] w-full max-w-3xl flex-col overflow-y-auto overscroll-contain rounded-2xl border shadow-2xl duration-200 sm:max-h-[calc(100dvh-2rem)]"
       >
         {/* Header */}
-        <div className="flex flex-none items-center justify-between gap-2 border-b border-gray-100 px-3 py-2 sm:px-5">
+        <div className="border-line flex flex-none items-center justify-between gap-2 border-b px-3 py-2 sm:px-5">
           <div>
             <h3
               id="image-cropper-title"
-              className="text-lg font-bold text-gray-800"
+              className="text-foreground text-lg font-bold"
             >
               Crop Image
             </h3>
-            <p className="text-xs text-gray-400">
+            <p className="text-muted text-xs">
               Drag corners or edges to resize. Drag center to reposition.
             </p>
           </div>
@@ -466,14 +466,14 @@ const ImageCropperModal = ({
             type="button"
             aria-label="Close image cropper"
             onClick={onCancel}
-            className="grid size-11 shrink-0 place-items-center rounded-full text-gray-600 hover:bg-gray-100"
+            className="text-muted hover:bg-panel-muted grid size-11 shrink-0 place-items-center rounded-full"
           >
             <X className="size-5" />
           </button>
         </div>
 
         {/* Cropper Container */}
-        <div className="relative flex min-h-28 flex-none items-center justify-center overflow-hidden bg-gray-950 p-5 sm:p-6">
+        <div className="bg-solid relative flex min-h-28 flex-none items-center justify-center overflow-hidden p-5 sm:p-6">
           {imgSrc && (
             <div className="relative h-fit w-fit max-w-full overflow-visible select-none">
               <img
@@ -553,37 +553,37 @@ const ImageCropperModal = ({
 
                   {/* Corner resizing circles */}
                   <div
-                    className="absolute -top-2 -left-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-blue-500 bg-white shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
+                    className="bg-panel absolute -top-2 -left-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-blue-500 shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
                     onPointerDown={(e) => handlePointerDown(e, "top-left")}
                   />
                   <div
-                    className="absolute -top-2 -right-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-blue-500 bg-white shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
+                    className="bg-panel absolute -top-2 -right-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-blue-500 shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
                     onPointerDown={(e) => handlePointerDown(e, "top-right")}
                   />
                   <div
-                    className="absolute -bottom-2 -left-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-blue-500 bg-white shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
+                    className="bg-panel absolute -bottom-2 -left-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-blue-500 shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
                     onPointerDown={(e) => handlePointerDown(e, "bottom-left")}
                   />
                   <div
-                    className="absolute -right-2 -bottom-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-blue-500 bg-white shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
+                    className="bg-panel absolute -right-2 -bottom-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-blue-500 shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
                     onPointerDown={(e) => handlePointerDown(e, "bottom-right")}
                   />
 
                   {/* Edge resizing bars */}
                   <div
-                    className="absolute -top-1.5 left-1/2 h-3 w-6 -translate-x-1/2 cursor-ns-resize rounded-full border-2 border-blue-500 bg-white shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
+                    className="bg-panel absolute -top-1.5 left-1/2 h-3 w-6 -translate-x-1/2 cursor-ns-resize rounded-full border-2 border-blue-500 shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
                     onPointerDown={(e) => handlePointerDown(e, "top")}
                   />
                   <div
-                    className="absolute -bottom-1.5 left-1/2 h-3 w-6 -translate-x-1/2 cursor-ns-resize rounded-full border-2 border-blue-500 bg-white shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
+                    className="bg-panel absolute -bottom-1.5 left-1/2 h-3 w-6 -translate-x-1/2 cursor-ns-resize rounded-full border-2 border-blue-500 shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
                     onPointerDown={(e) => handlePointerDown(e, "bottom")}
                   />
                   <div
-                    className="absolute top-1/2 -left-1.5 h-6 w-3 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-blue-500 bg-white shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
+                    className="bg-panel absolute top-1/2 -left-1.5 h-6 w-3 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-blue-500 shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
                     onPointerDown={(e) => handlePointerDown(e, "left")}
                   />
                   <div
-                    className="absolute top-1/2 -right-1.5 h-6 w-3 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-blue-500 bg-white shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
+                    className="bg-panel absolute top-1/2 -right-1.5 h-6 w-3 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-blue-500 shadow-md transition-transform before:absolute before:-inset-3 before:rounded-full before:content-[''] hover:scale-110 active:scale-125"
                     onPointerDown={(e) => handlePointerDown(e, "right")}
                   />
                 </div>
@@ -593,13 +593,13 @@ const ImageCropperModal = ({
         </div>
 
         {/* Footer controls */}
-        <div className="flex flex-none flex-wrap items-center justify-between gap-2 border-t border-gray-100 bg-gray-50 px-3 py-2 sm:px-5">
+        <div className="border-line bg-canvas flex flex-none flex-wrap items-center justify-between gap-2 border-t px-3 py-2 sm:px-5">
           {/* Aspect Ratio Presets */}
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-xs font-bold tracking-wider text-gray-500 uppercase">
+            <span className="text-muted mr-1 text-xs font-bold tracking-wider uppercase">
               Aspect:
             </span>
-            <div className="flex flex-wrap gap-1 rounded-lg bg-gray-200/60 p-1">
+            <div className="bg-panel-hover/60 flex flex-wrap gap-1 rounded-lg p-1">
               {ratios.map((r) => (
                 <button
                   key={r.label}
@@ -607,7 +607,7 @@ const ImageCropperModal = ({
                   className={`min-h-11 rounded-md px-2 py-1 text-xs font-semibold transition-all ${
                     aspectRatio === r.value
                       ? "bg-blue-600 text-white shadow-sm"
-                      : "text-gray-600 hover:bg-gray-200/40 hover:text-gray-900"
+                      : "text-muted hover:bg-panel-hover/40 hover:text-foreground"
                   }`}
                 >
                   {r.label}
@@ -621,14 +621,14 @@ const ImageCropperModal = ({
             <Button
               onClick={onCancel}
               disabled={isProcessing}
-              className="min-h-11 bg-transparent px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200/60"
+              className="text-foreground hover:bg-panel-hover/60 min-h-11 bg-transparent px-3 py-2 text-sm font-semibold"
             >
               Cancel
             </Button>
             <Button
               onClick={handleSave}
               disabled={isProcessing}
-              className="min-h-11 bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-md hover:bg-indigo-700"
+              className="bg-primary text-on-primary hover:bg-primary min-h-11 px-3 py-2 text-sm font-semibold shadow-md"
             >
               {isProcessing ? (
                 <>

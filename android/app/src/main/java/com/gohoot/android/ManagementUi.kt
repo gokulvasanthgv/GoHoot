@@ -329,7 +329,7 @@ internal fun ReportScreen(model: GameModel, result: GameResult, back: () -> Unit
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(workbookMime)) { output ->
         if (output != null) model.exportReport(output, result)
     }
-    Scaffold(topBar = { GoHootBar("Report", back) }) { padding ->
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, topBar = { GoHootBar("Report", back) }) { padding ->
         PageColumn(Modifier.padding(padding), maxWidth = 840) {
             Heading(result.subject)
             Supporting(formatDate(result.date) + " · " + if (result.mode == "accuracy") "Accuracy" else "Classic")
@@ -372,7 +372,7 @@ internal fun ReportScreen(model: GameModel, result: GameResult, back: () -> Unit
 
 @Composable
 internal fun AttendanceScreen(item: Attendance, back: () -> Unit) {
-    Scaffold(topBar = { GoHootBar("Your answers", back) }) { padding ->
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, topBar = { GoHootBar("Your answers", back) }) { padding ->
         PageColumn(Modifier.padding(padding)) {
             Heading(item.subject)
             Supporting(item.points.toString() + " points · Rank " + item.rank + "/" + item.totalPlayers)

@@ -62,5 +62,7 @@
     "order": "Arrange in order",
     "slide": "Slide",
     "quiz": "Multiple choice"
-  }
+  },
+  "readyToPlay": "Ready to play?",
+  "joinNextQuiz": "Join your next quiz."
 }

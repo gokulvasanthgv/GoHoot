@@ -3,6 +3,7 @@ package com.gohoot.android
 import android.os.Build
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,6 +34,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -57,6 +59,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.Role
@@ -85,14 +89,14 @@ internal fun GoHootBar(
                 title, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 style = if (branded) MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Black)
                 else MaterialTheme.typography.titleLarge,
-                color = if (branded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         },
         navigationIcon = {
             if (back != null) IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
         },
         actions = actions,
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
     )
 }
 
@@ -114,7 +118,8 @@ internal fun PageColumn(
 
 @Composable
 internal fun Primary(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    Button(onClick = onClick, modifier = modifier.heightIn(min = 54.dp), shape = pill, enabled = enabled) {
+    Button(onClick = onClick, modifier = modifier.heightIn(min = 54.dp), shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp), enabled = enabled,
+        colors = ButtonDefaults.buttonColors(containerColor = goHootOrange, contentColor = goHootNavy)) {
         Text(label, style = MaterialTheme.typography.titleMedium)
     }
 }
@@ -256,4 +261,10 @@ internal fun OptionGlyph(index: Int, modifier: Modifier = Modifier, color: Color
             }
         }
     }
+}
+
+@Composable
+internal fun AbstractBackground() {
+    Image(painterResource(R.drawable.abstract_background), contentDescription = null,
+        modifier = Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
 }

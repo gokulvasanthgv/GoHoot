@@ -16,5 +16,11 @@
   "save": "Save",
   "seconds": "sec",
   "skip": "Skip",
-  "submit": "Submit"
+  "submit": "Submit",
+  "appearance": "Appearance",
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  }
 }

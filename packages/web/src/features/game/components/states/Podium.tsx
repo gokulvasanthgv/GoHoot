@@ -64,8 +64,8 @@ const medalColor = [
     border: "border-yellow-600",
   },
   {
-    background: "bg-gray-400",
-    border: "border-gray-200",
+    background: "bg-muted",
+    border: "border-line",
   },
   {
     background: "bg-amber-700",
@@ -91,8 +91,8 @@ const Medal = ({ rank }: { rank: number }) => {
       )}
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
-        <div className="absolute top-[30%] left-1/2 h-6 w-[160%] -translate-x-1/2 -rotate-40 bg-white/25" />
-        <div className="absolute top-[70%] left-1/2 h-3 w-[160%] -translate-x-1/2 -rotate-40 bg-white/25" />
+        <div className="bg-panel/25 absolute top-[30%] left-1/2 h-6 w-[160%] -translate-x-1/2 -rotate-40" />
+        <div className="bg-panel/25 absolute top-[70%] left-1/2 h-3 w-[160%] -translate-x-1/2 -rotate-40" />
       </div>
       <p
         className="relative z-10"
@@ -127,7 +127,7 @@ const Podium = ({ data: { subject, top, result } }: Props) => {
       )}
       <section className="conductor-podium">
         <div className="flex w-full flex-col items-center gap-3">
-          <h2 className="conductor-podium-title anim-show max-w-full text-center leading-tight font-extrabold [overflow-wrap:anywhere] text-white drop-shadow-lg">
+          <h2 className="conductor-podium-title anim-show text-foreground max-w-full text-center leading-tight font-extrabold [overflow-wrap:anywhere]">
             {subject}
           </h2>
           {result && (
@@ -174,7 +174,7 @@ const Podium = ({ data: { subject, top, result } }: Props) => {
                 </p>
                 <div className="conductor-podium-step bg-primary rounded-t-2xl rounded-b-md shadow-2xl">
                   <Medal rank={rank} />
-                  <p className="font-extrabold text-white drop-shadow-sm">
+                  <p className="text-on-primary font-extrabold">
                     {player.points}
                   </p>
                 </div>

@@ -30,8 +30,8 @@ const Responses = ({
   }, [sfxResults, responses])
 
   return (
-    <div className="conductor-compact:shrink-0 conductor-compact:basis-auto conductor-compact:overflow-visible conductor-compact:px-2 conductor-compact:pb-3 mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-3 overflow-y-auto px-3 pt-1 pb-20 text-white select-none sm:gap-4 sm:px-6">
-      <div className="conductor-compact:rounded-xl conductor-compact:bg-black/60 conductor-compact:p-2.5 flex shrink-0 flex-wrap items-center justify-center gap-2">
+    <div className="conductor-compact:shrink-0 conductor-compact:basis-auto conductor-compact:overflow-visible conductor-compact:px-2 conductor-compact:pb-3 text-foreground mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-3 overflow-y-auto px-3 pt-1 pb-20 select-none sm:gap-4 sm:px-6">
+      <div className="conductor-compact:rounded-xl conductor-compact:bg-panel-muted conductor-compact:p-2.5 flex shrink-0 flex-wrap items-center justify-center gap-2">
         <QuestionHeading
           question={question}
           className="min-w-[min(100%,12rem)] flex-1 [--question-max-size:1.875rem] max-sm:basis-full"
@@ -40,7 +40,7 @@ const Responses = ({
           <button
             type="button"
             onClick={() => setShowMedia((previous) => !previous)}
-            className="min-h-11 shrink-0 rounded-lg bg-white px-3 py-2 text-sm font-bold text-gray-900 shadow-md hover:bg-gray-100"
+            className="bg-panel text-foreground hover:bg-panel-muted min-h-11 shrink-0 rounded-lg px-3 py-2 text-sm font-bold shadow-md"
           >
             {t(
               showMedia

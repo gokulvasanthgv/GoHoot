@@ -62,14 +62,14 @@ const QuizzEditorSidebar = ({ open, onQuestionSelected }: Props) => {
       id="quiz-question-list"
       aria-label={t("quizz:editor.questions")}
       className={clsx(
-        "mx-3 mb-3 shrink-0 flex-col gap-2 rounded-xl border border-gray-200 bg-white p-2 shadow-sm lg:m-3 lg:flex lg:w-60 lg:overflow-y-auto lg:border-0 lg:p-3 xl:w-72",
+        "border-line bg-panel mx-3 mb-3 shrink-0 flex-col gap-2 rounded-xl border p-2 shadow-sm lg:m-3 lg:flex lg:w-60 lg:overflow-y-auto lg:border-0 lg:p-3 xl:w-72",
         open ? "flex" : "hidden",
       )}
     >
       <Button
         type="button"
         onClick={handleAdd}
-        className="flex min-h-11 items-center justify-center gap-1 bg-gray-100 text-base text-gray-700 hover:bg-gray-200"
+        className="bg-panel-muted text-foreground hover:bg-panel-hover flex min-h-11 items-center justify-center gap-1 text-base"
       >
         <Plus className="size-5" aria-hidden="true" />
         {t("quizz:addQuestion")}
@@ -85,7 +85,7 @@ const QuizzEditorSidebar = ({ open, onQuestionSelected }: Props) => {
           <button
             type="button"
             onClick={handleNextFlaggedQuestion}
-            className="mt-2 min-h-11 w-full rounded-md bg-white px-3 py-2 text-sm font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+            className="bg-panel mt-2 min-h-11 w-full rounded-md px-3 py-2 text-sm font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
           >
             {t("quizz:answerLength.nextFlaggedQuestion")}
           </button>

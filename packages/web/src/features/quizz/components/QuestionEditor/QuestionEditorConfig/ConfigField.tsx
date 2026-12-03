@@ -7,17 +7,15 @@ interface LabelProps {
 }
 
 const Label = ({ icon, label, unit = "sec" }: LabelProps) => (
-  <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
+  <div className="text-foreground flex items-center gap-2 text-sm font-semibold">
     {icon}
     {label}
-    {unit && (
-      <span className="text-xs font-normal text-gray-500">({unit})</span>
-    )}
+    {unit && <span className="text-muted text-xs font-normal">({unit})</span>}
   </div>
 )
 
 const Description = ({ children }: { children: string }) => (
-  <p className="text-sm text-gray-500">{children}</p>
+  <p className="text-muted text-sm">{children}</p>
 )
 
 const ConfigField = ({ children }: PropsWithChildren) => (

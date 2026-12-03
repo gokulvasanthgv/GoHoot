@@ -26,7 +26,7 @@ const Button = ({
   <button
     className={twMerge(
       clsx(
-        "bg-primary rounded-lg font-semibold text-white hover:brightness-[1.05] active:brightness-[0.95]",
+        "bg-primary text-on-primary rounded-xl font-bold transition-[transform,filter] hover:brightness-[1.05] active:scale-[0.98] active:brightness-[0.95] disabled:pointer-events-none disabled:opacity-50",
         sizeClasses[size],
         className,
       ),

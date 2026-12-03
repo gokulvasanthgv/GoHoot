@@ -126,17 +126,17 @@ const Configurations = ({ data }: Props) => {
 
   return (
     <ConfigProvider data={data}>
-      <Card className="w-full max-w-6xl min-w-0 p-4 sm:p-6 lg:p-8">
-        <div className="relative flex min-w-0 flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <Card className="dashboard-shell w-full max-w-7xl min-w-0 p-4 sm:p-6 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:overflow-hidden lg:p-0">
+        <div className="relative flex min-w-0 flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between lg:col-start-2 lg:row-start-1 lg:p-6">
           <div className="min-w-0">
             <h1 className="text-xl font-semibold [overflow-wrap:anywhere] sm:text-2xl">
               {t("manager:configurationsTitle")}
             </h1>
             <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
-              <span className="text-sm font-medium [overflow-wrap:anywhere] text-gray-500">
+              <span className="text-muted text-sm font-medium [overflow-wrap:anywhere]">
                 {user?.username}
               </span>
-              <span className="bg-primary/10 rounded-full px-2 py-0.5 text-xs font-bold text-amber-800 capitalize">
+              <span className="bg-accent-soft text-on-accent rounded-full px-2 py-0.5 text-xs font-bold capitalize">
                 {user?.role}
               </span>
             </div>
@@ -144,7 +144,7 @@ const Configurations = ({ data }: Props) => {
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <button
               onClick={() => navigate({ to: "/" })}
-              className="focus-visible:outline-primary flex min-h-11 items-center justify-center rounded-lg bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="focus-visible:outline-primary bg-accent-soft text-on-accent hover:bg-accent-soft flex min-h-11 items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2"
               title="Join Game"
             >
               Join Game
@@ -155,7 +155,7 @@ const Configurations = ({ data }: Props) => {
               <div>
                 <button
                   onClick={() => setShowNotifications(!showNotifications)}
-                  className="focus-visible:outline-primary relative flex size-11 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="focus-visible:outline-primary text-muted hover:bg-panel-muted hover:text-foreground relative flex size-11 items-center justify-center rounded-lg transition focus-visible:outline-2 focus-visible:outline-offset-2"
                   title="Notifications"
                   aria-label="Notifications"
                   aria-expanded={showNotifications}
@@ -172,14 +172,14 @@ const Configurations = ({ data }: Props) => {
                 {showNotifications && (
                   <div
                     id="reset-requests"
-                    className="absolute top-full right-0 z-50 mt-3 max-h-[min(28rem,65dvh)] w-full max-w-sm overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 shadow-xl"
+                    className="border-line bg-panel absolute top-full right-0 z-50 mt-3 max-h-[min(28rem,65dvh)] w-full max-w-sm overflow-y-auto rounded-xl border p-4 shadow-xl"
                   >
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2">
+                    <div className="border-line mb-3 flex flex-wrap items-center justify-between gap-2 border-b pb-2">
                       <div>
-                        <h2 className="text-sm font-bold text-gray-800">
+                        <h2 className="text-foreground text-sm font-bold">
                           Reset Requests
                         </h2>
-                        <p className="mt-1 text-xs font-medium text-gray-500">
+                        <p className="text-muted mt-1 text-xs font-medium">
                           {notificationsList.length} pending
                         </p>
                       </div>
@@ -187,13 +187,13 @@ const Configurations = ({ data }: Props) => {
                         type="button"
                         aria-label="Close notifications"
                         onClick={() => setShowNotifications(false)}
-                        className="focus-visible:outline-primary flex size-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        className="focus-visible:outline-primary text-muted hover:bg-panel-muted flex size-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
                       >
                         <X className="size-4" />
                       </button>
                     </div>
                     {notificationsList.length === 0 ? (
-                      <p className="py-4 text-center text-xs text-gray-400">
+                      <p className="text-muted py-4 text-center text-xs">
                         No pending requests
                       </p>
                     ) : (
@@ -201,13 +201,13 @@ const Configurations = ({ data }: Props) => {
                         {notificationsList.map((req) => (
                           <div
                             key={req.id}
-                            className="flex flex-col gap-2 rounded-lg bg-gray-50 p-2 text-xs"
+                            className="bg-canvas flex flex-col gap-2 rounded-lg p-2 text-xs"
                           >
                             <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                              <span className="min-w-0 font-bold [overflow-wrap:anywhere] text-gray-700">
+                              <span className="text-foreground min-w-0 font-bold [overflow-wrap:anywhere]">
                                 {req.username}
                               </span>
-                              <span className="text-xs text-gray-500">
+                              <span className="text-muted text-xs">
                                 {new Date(req.createdAt).toLocaleTimeString()}
                               </span>
                             </div>
@@ -222,7 +222,7 @@ const Configurations = ({ data }: Props) => {
                                   placeholder="New password"
                                   aria-label={`New password for ${req.username}`}
                                   autoComplete="new-password"
-                                  className="focus-visible:outline-primary col-span-2 min-h-11 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2"
+                                  className="focus-visible:outline-primary border-line bg-panel col-span-2 min-h-11 w-full min-w-0 rounded-lg border px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2"
                                 />
                                 <button
                                   onClick={() =>
@@ -237,7 +237,7 @@ const Configurations = ({ data }: Props) => {
                                     setResettingReqId(null)
                                     setResetPasswordValue("")
                                   }}
-                                  className="min-h-11 rounded-lg bg-gray-200 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-300"
+                                  className="bg-panel-hover text-foreground hover:bg-panel-hover min-h-11 rounded-lg px-3 py-2 text-sm font-medium"
                                 >
                                   Cancel
                                 </button>
@@ -249,7 +249,7 @@ const Configurations = ({ data }: Props) => {
                                     setResettingReqId(req.id)
                                     setResetPasswordValue("")
                                   }}
-                                  className="bg-primary/10 hover:bg-primary/20 min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-semibold text-amber-800 transition"
+                                  className="bg-accent-soft hover:bg-accent-soft text-on-accent min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition"
                                 >
                                   Reset Password
                                 </button>
@@ -273,7 +273,7 @@ const Configurations = ({ data }: Props) => {
             )}
 
             <button
-              className="focus-visible:outline-primary flex size-11 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="focus-visible:outline-primary text-muted hover:bg-panel-muted hover:text-foreground flex size-11 items-center justify-center rounded-lg transition focus-visible:outline-2 focus-visible:outline-offset-2"
               onClick={handleLogout}
               title={t("manager:logout")}
               aria-label={t("manager:logout")}
@@ -295,8 +295,11 @@ const Configurations = ({ data }: Props) => {
             }
           }}
         />
-        <hr className="my-5 text-gray-100" />
-        <div ref={contentRef} className="flex min-w-0 scroll-mt-20 flex-col">
+        <hr className="text-line my-5 lg:hidden" />
+        <div
+          ref={contentRef}
+          className="flex min-w-0 scroll-mt-20 flex-col lg:col-start-2 lg:row-start-2 lg:px-6 lg:pb-6"
+        >
           {TabComponent && (
             <TabComponent
               quizzFilter={quizzFilter}

@@ -9,13 +9,13 @@ const ConfigTabButton = ({
   PropsWithChildren & { active?: boolean }) => (
   <button
     className={clsx(
-      "focus-visible:outline-primary min-h-11 min-w-0 rounded-lg px-3 py-2 text-sm font-semibold [overflow-wrap:anywhere] whitespace-normal text-gray-600 hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base",
-      active && "bg-primary hover:bg-primary/90 text-white",
+      "focus-visible:outline-primary text-muted hover:bg-panel-hover min-h-11 min-w-0 rounded-lg px-3 py-2 text-sm font-semibold [overflow-wrap:anywhere] whitespace-normal focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base",
+      active && "bg-primary hover:bg-primary/90 text-on-primary",
     )}
     aria-pressed={active}
     {...otherProps}
   >
-    <div>{children}</div>
+    <div className="flex items-center gap-3 text-left">{children}</div>
   </button>
 )
 

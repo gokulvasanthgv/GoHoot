@@ -26,6 +26,8 @@ GoHoot is a straightforward and open-source quiz platform, allowing users to hos
 
 ### Play and present
 
+- Use the navy, ice-blue and orange theme in system, light or dark appearance. A quiet static abstract vector is the default background, and custom quiz wallpapers remain available.
+
 - Join a live room from the browser or Android using a PIN or invite link. Play as a guest or sign in, join a game in progress, and reconnect with your score.
 - Play single-answer, multi-select, true/false, and drag-to-reorder rounds. Use slides for information between questions. Question-type cues and matching answer colors and shapes keep the player and presenter screens in sync.
 - Host with QR invites and participant controls. Choose Classic or Accuracy scoring, shuffle questions or answers, double answer time, and hide question and answer text on player devices.
@@ -41,7 +43,7 @@ GoHoot is a straightforward and open-source quiz platform, allowing users to hos
 
 ### Native Android app
 
-[Download GoHoot Android v0.1](https://github.com/gokulvasanthgv/GoHoot/releases/tag/android-v0.1) for Android 8.0 or later. This first preview is a debug-signed APK.
+[Download GoHoot Android v0.1.1](https://github.com/gokulvasanthgv/GoHoot/releases/tag/android-v0.1.1) for Android 8.0 or later. This preview is a debug-signed APK.
 
 1. Install the APK on your phone.
 2. Select **Set server** and enter your GoHoot server's HTTPS address or reachable LAN HTTP address, including its port when required.

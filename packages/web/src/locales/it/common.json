@@ -16,5 +16,11 @@
   "save": "Salva",
   "seconds": "sec",
   "skip": "Salta",
-  "submit": "Invia"
+  "submit": "Invia",
+  "appearance": "Aspetto",
+  "theme": {
+    "system": "Sistema",
+    "light": "Chiaro",
+    "dark": "Scuro"
+  }
 }

@@ -246,21 +246,21 @@ const SoloGamePage = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="flex w-full justify-center text-center"
           >
-            <Card className="flex w-full max-w-md flex-col items-center border border-gray-100 bg-white/95 p-6 shadow-2xl sm:p-8">
-              <span className="bg-primary/10 text-primary mb-4 rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase">
+            <Card className="border-line bg-panel/95 flex w-full max-w-md flex-col items-center border p-6 shadow-2xl sm:p-8">
+              <span className="bg-primary/10 text-accent-ink mb-4 rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase">
                 Solo Mode
               </span>
-              <h1 className="mb-2 text-2xl leading-tight font-extrabold text-gray-800 sm:text-3xl">
+              <h1 className="text-foreground mb-2 text-2xl leading-tight font-extrabold sm:text-3xl">
                 {quizz.subject}
               </h1>
-              <p className="mb-6 text-xs font-medium text-gray-500 sm:text-sm">
+              <p className="text-muted mb-6 text-xs font-medium sm:text-sm">
                 {quizz.questions.length} Questions • Attempt in private
               </p>
 
               <div className="flex w-full max-w-xs gap-3">
                 <button
                   onClick={() => navigate({ to: "/" })}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gray-100 py-2.5 text-xs font-bold text-gray-600 transition hover:bg-gray-200 sm:py-3 sm:text-sm"
+                  className="bg-panel-muted text-muted hover:bg-panel-hover flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition sm:py-3 sm:text-sm"
                 >
                   <ArrowLeft className="size-4" />
                   Exit
@@ -278,29 +278,29 @@ const SoloGamePage = () => {
 
         {gameState === "question" && (
           <div className="flex w-full flex-col gap-4">
-            <div className="flex w-full items-center justify-between rounded-xl border border-gray-100 bg-white/90 p-4 shadow-sm backdrop-blur-sm">
+            <div className="border-line bg-panel/90 flex w-full items-center justify-between rounded-xl border p-4 shadow-sm">
               <div className="flex items-center gap-2">
-                <span className="bg-primary/10 text-primary flex size-8 items-center justify-center rounded-lg text-sm font-extrabold">
+                <span className="bg-primary/10 text-accent-ink flex size-8 items-center justify-center rounded-lg text-sm font-extrabold">
                   {currentIdx + 1}
                 </span>
-                <span className="text-xs font-semibold tracking-wider text-gray-400 uppercase">
+                <span className="text-muted text-xs font-semibold tracking-wider uppercase">
                   of {quizz.questions.length} Questions
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <GameAudioControls />
                 <div className="text-right">
-                  <span className="text-[10px] font-semibold tracking-wider text-gray-400 uppercase">
+                  <span className="text-muted text-[10px] font-semibold tracking-wider uppercase">
                     Score
                   </span>
-                  <p className="text-sm font-extrabold text-gray-700 sm:text-base">
+                  <p className="text-foreground text-sm font-extrabold sm:text-base">
                     {score} pts
                   </p>
                 </div>
               </div>
             </div>
 
-            <Card className="flex min-h-[180px] w-full flex-col justify-between border border-gray-100 bg-white/95 p-4 shadow-md sm:min-h-[260px] sm:p-6">
+            <Card className="border-line bg-panel/95 flex min-h-[180px] w-full flex-col justify-between border p-4 shadow-md sm:min-h-[260px] sm:p-6">
               <div className="flex flex-1 flex-col items-center justify-center py-2 sm:py-4">
                 <QuestionMode
                   type={quizz.questions[currentIdx].type}
@@ -314,12 +314,12 @@ const SoloGamePage = () => {
                     🔥 Double Points
                   </span>
                 )}
-                <h2 className="mb-4 max-w-lg text-center text-lg leading-snug font-bold text-gray-800 sm:text-xl md:text-2xl">
+                <h2 className="text-foreground mb-4 max-w-lg text-center text-lg leading-snug font-bold sm:text-xl md:text-2xl">
                   {quizz.questions[currentIdx].question}
                 </h2>
 
                 {quizz.questions[currentIdx].media && (
-                  <div className="mt-2 aspect-video max-h-[20dvh] w-full max-w-xs overflow-hidden rounded-lg border border-gray-200 shadow-sm sm:max-w-md">
+                  <div className="border-line mt-2 aspect-video max-h-[20dvh] w-full max-w-xs overflow-hidden rounded-lg border shadow-sm sm:max-w-md">
                     <QuestionMedia
                       media={quizz.questions[currentIdx].media}
                       muted={!soundsEnabled}
@@ -343,7 +343,7 @@ const SoloGamePage = () => {
             </Card>
 
             {quizz.questions[currentIdx].type === "slide" && (
-              <p className="rounded-xl bg-white/95 p-5 whitespace-pre-wrap text-gray-800">
+              <p className="bg-panel/95 text-foreground rounded-xl p-5 whitespace-pre-wrap">
                 {quizz.questions[currentIdx].text}
               </p>
             )}
@@ -398,11 +398,11 @@ const SoloGamePage = () => {
                     } else if (isUserSelected) {
                       colorClass = "bg-red-700 text-white shadow-red-200"
                     } else {
-                      colorClass = "bg-slate-600 text-white"
+                      colorClass = "bg-solid text-white"
                     }
                   } else if (isUserSelected) {
                     colorClass +=
-                      " scale-[1.02] shadow-md ring-4 ring-slate-900 ring-offset-2"
+                      " scale-[1.02] shadow-md ring-4 ring-line ring-offset-2"
                   }
 
                   return (
@@ -435,7 +435,7 @@ const SoloGamePage = () => {
             )}
             {(isAnswered || quizz.questions[currentIdx].type === "slide") && (
               <Button
-                className="bg-primary mt-2 flex w-full items-center justify-center gap-2 py-3 text-white shadow-lg"
+                className="bg-primary text-on-primary mt-2 flex w-full items-center justify-center gap-2 py-3 shadow-lg"
                 disabled={saving}
                 onClick={nextQuestion}
               >
@@ -454,23 +454,23 @@ const SoloGamePage = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="flex w-full justify-center text-center"
           >
-            <Card className="flex w-full max-w-md flex-col items-center border border-gray-100 bg-white/95 p-6 shadow-2xl sm:p-8">
+            <Card className="border-line bg-panel/95 flex w-full max-w-md flex-col items-center border p-6 shadow-2xl sm:p-8">
               <Award className="mb-4 size-16 animate-bounce fill-amber-50 text-amber-500" />
-              <h1 className="mb-2 text-2xl leading-tight font-extrabold text-gray-800 sm:text-3xl">
+              <h1 className="text-foreground mb-2 text-2xl leading-tight font-extrabold sm:text-3xl">
                 Quiz Completed!
               </h1>
-              <p className="mb-6 text-xs font-medium text-gray-500 sm:text-sm">
+              <p className="text-muted mb-6 text-xs font-medium sm:text-sm">
                 Here is your solo performance summary
               </p>
 
-              <div className="mb-6 w-full max-w-xs rounded-xl border border-gray-100 bg-gray-50 p-4 text-center">
-                <span className="block text-[10px] font-semibold tracking-wider text-gray-400 uppercase">
+              <div className="border-line bg-canvas mb-6 w-full max-w-xs rounded-xl border p-4 text-center">
+                <span className="text-muted block text-[10px] font-semibold tracking-wider uppercase">
                   Final Score
                 </span>
-                <span className="text-2xl font-black text-gray-700 sm:text-3xl">
+                <span className="text-foreground text-2xl font-black sm:text-3xl">
                   {score}
                 </span>
-                <span className="mt-1 block text-xs font-semibold text-gray-400">
+                <span className="text-muted mt-1 block text-xs font-semibold">
                   points
                 </span>
               </div>

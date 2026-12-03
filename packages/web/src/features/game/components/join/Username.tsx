@@ -63,7 +63,7 @@ const Username = () => {
   })
 
   return (
-    <Card>
+    <Card data-pale-panel="">
       <Input
         className="text-center"
         onChange={(e) => setUsername(e.target.value)}

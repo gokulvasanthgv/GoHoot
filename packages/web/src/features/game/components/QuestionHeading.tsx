@@ -11,7 +11,7 @@ const QuestionHeading = ({ question, className }: Props) => (
       question.length < 50 ? "short" : question.length < 100 ? "medium" : "long"
     }
     className={clsx(
-      "live-question text-center leading-tight font-extrabold text-white drop-shadow-lg",
+      "live-question text-foreground text-center leading-tight font-extrabold",
       className,
     )}
   >

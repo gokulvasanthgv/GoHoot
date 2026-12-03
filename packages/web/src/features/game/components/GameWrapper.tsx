@@ -1,6 +1,7 @@
 import { EVENTS } from "@razzia/common/constants"
 import { STATUS, type Status } from "@razzia/common/types/game/status"
-import background from "@razzia/web/assets/background.png"
+import AbstractBackground from "@razzia/web/components/AbstractBackground"
+import { ThemeToggle } from "@razzia/web/components/Theme"
 import Button from "@razzia/web/components/Button"
 import GameAudioControls from "@razzia/web/features/game/components/GameAudioControls"
 import Loader from "@razzia/web/components/Loader"
@@ -85,31 +86,31 @@ const GameWrapper = ({
     <GameScreenContext.Provider value={manager ? "manager" : "player"}>
       <section
         data-conductor={manager ? "" : undefined}
-        className="relative flex h-dvh w-full overflow-hidden bg-slate-950"
+        className="bg-canvas text-foreground relative flex h-dvh w-full overflow-hidden"
       >
-        {statusName && (
+        <AbstractBackground />
+        {statusName && activeWallpaper && (
           <div
             data-game-wallpaper=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
           >
             <img
-              className="h-full w-full object-cover select-none"
-              src={activeWallpaper || background}
+              className="h-full w-full object-cover opacity-15 select-none"
+              src={activeWallpaper}
               alt=""
             />
-            <div className="absolute inset-0 bg-black opacity-65" />
           </div>
         )}
 
         {manager && !resizeNoticeDismissed && (
-          <aside className="conductor-resize-notice absolute inset-x-2 top-1/2 z-50 mx-auto w-fit max-w-[calc(100%-1rem)] -translate-y-1/2 items-center gap-2 rounded-xl border border-white/20 bg-slate-950 px-3 py-1 text-sm text-white shadow-xl">
+          <aside className="conductor-resize-notice bg-panel text-foreground border-line absolute inset-x-2 top-1/2 z-50 mx-auto w-fit max-w-[calc(100%-1rem)] -translate-y-1/2 items-center gap-2 rounded-xl border px-3 py-1 text-sm shadow-xl">
             <p role="status">{t("game:resizeWindow")}</p>
             <button
               type="button"
               aria-label={t("game:dismissResizeNotice")}
               onClick={() => setResizeNoticeDismissed(true)}
-              className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-white/15 focus-visible:outline-2"
+              className="hover:bg-panel/15 grid size-11 shrink-0 place-items-center rounded-lg focus-visible:outline-2"
             >
               <X className="size-5" aria-hidden="true" />
             </button>
@@ -120,13 +121,13 @@ const GameWrapper = ({
           {!statusName ? (
             <div className="flex h-full w-full flex-1 flex-col items-center justify-center">
               <Loader className="h-30" />
-              <h1 className="text-4xl font-bold text-white">
+              <h1 className="text-foreground text-4xl font-bold">
                 {t("common:connecting")}
               </h1>
             </div>
           ) : (
             <>
-              <header className="conductor-compact:shrink-0 conductor-compact:flex-wrap conductor-compact:items-center conductor-compact:gap-1.5 conductor-compact:p-2 flex w-full justify-between p-4">
+              <header className="border-line/35 bg-panel-muted/90 conductor-compact:shrink-0 conductor-compact:flex-wrap conductor-compact:items-center conductor-compact:gap-1.5 conductor-compact:p-2 flex w-full justify-between border-b p-4">
                 <div className="conductor-compact:gap-1.5 flex items-center gap-2">
                   {manager &&
                     questionStates &&
@@ -142,13 +143,13 @@ const GameWrapper = ({
                             index,
                           })
                         }}
-                        className="conductor-compact:size-11 conductor-compact:px-1 bg-white px-4 font-bold text-black hover:bg-gray-200"
+                        className="conductor-compact:size-11 conductor-compact:px-1 bg-panel text-foreground hover:bg-panel-hover px-4 font-bold"
                       >
                         <ChevronLeft className="size-5" aria-hidden="true" />
                       </Button>
                     )}
                   {questionStates && (
-                    <div className="conductor-compact:px-2 conductor-compact:text-sm flex items-center rounded-md bg-white p-2 px-4 text-lg font-bold text-black">
+                    <div className="conductor-compact:px-2 conductor-compact:text-sm bg-panel text-foreground flex items-center rounded-md p-2 px-4 text-lg font-bold">
                       {`${questionStates.current} / ${questionStates.total}`}
                     </div>
                   )}
@@ -156,11 +157,12 @@ const GameWrapper = ({
 
                 <div className="conductor-compact:ml-auto conductor-compact:min-w-0 conductor-compact:flex-wrap conductor-compact:justify-end conductor-compact:gap-1.5 flex items-center gap-2">
                   <GameAudioControls />
+                  <ThemeToggle />
 
                   {manager && next && (
                     <Button
                       className={clsx(
-                        "conductor-compact:min-h-11 conductor-compact:px-2.5 conductor-compact:text-base bg-white px-4 text-black hover:bg-gray-200",
+                        "conductor-compact:min-h-11 conductor-compact:px-2.5 conductor-compact:text-base bg-primary text-on-primary px-4",
                         {
                           "pointer-events-none": isDisabled,
                         },
@@ -174,7 +176,7 @@ const GameWrapper = ({
                   {manager && onBack && (
                     <AlertDialog
                       trigger={
-                        <Button className="conductor-compact:min-h-11 conductor-compact:px-2.5 conductor-compact:text-base bg-white px-4 text-black hover:bg-gray-200">
+                        <Button className="conductor-compact:min-h-11 conductor-compact:px-2.5 conductor-compact:text-base bg-panel text-foreground hover:bg-panel-hover px-4">
                           {t("common:exit")}
                         </Button>
                       }
@@ -214,7 +216,7 @@ const GameWrapper = ({
                       {inviteCode && (
                         <div
                           className={clsx(
-                            "rounded bg-black/65 px-3 py-1.5 text-xs font-semibold text-white shadow-md backdrop-blur-sm",
+                            "bg-panel-muted text-foreground rounded-xl px-3 py-1.5 text-xs font-semibold shadow-md",
                             !dockFooter &&
                               "conductor-compact:static conductor-compact:z-auto fixed bottom-4 left-4 z-50",
                           )}
@@ -267,12 +269,12 @@ const GameWrapper = ({
               {!manager && (
                 <div
                   className={clsx(
-                    "z-50 flex items-center justify-between bg-white px-4 py-2 text-lg font-bold text-white",
+                    "bg-panel text-foreground z-50 flex items-center justify-between px-4 py-2 text-lg font-bold",
                     isSlide && "shrink-0",
                   )}
                 >
-                  <p className="text-gray-800">{player?.username}</p>
-                  <div className="rounded-lg bg-gray-800 px-3 py-1 text-lg">
+                  <p className="text-foreground">{player?.username}</p>
+                  <div className="bg-solid text-on-solid rounded-xl px-3 py-1 text-lg">
                     {player?.points}
                   </div>
                 </div>

@@ -16,7 +16,9 @@
     "notFound": "No se encontró ningún cuestionario",
     "pleaseCreate": "Por favor crea un cuestionario primero",
     "pleaseSelect": "Por favor selecciona un cuestionario",
-    "startGame": "Iniciar juego"
+    "startGame": "Iniciar juego",
+    "search": "Buscar cuestionarios",
+    "noMatches": "No hay cuestionarios que coincidan con la búsqueda."
   },
   "result": {
     "delete": "Eliminar resultado",

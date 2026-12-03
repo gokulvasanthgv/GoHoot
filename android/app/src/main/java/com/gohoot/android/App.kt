@@ -111,6 +111,8 @@ internal fun GoHootApp(model: GameModel) {
 
     Box(Modifier.fillMaxSize()) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Box(Modifier.fillMaxSize()) {
+            AbstractBackground()
             when {
                 model.initializing -> LoadingPane("Opening GoHoot")
                 active != null -> LiveScreen(model, active) { result ->
@@ -181,6 +183,7 @@ internal fun GoHootApp(model: GameModel) {
                     }
                 }
             }
+            }
         }
 
         if (active != null && model.report != null) {
@@ -238,7 +241,7 @@ private fun HomeScreen(
 ) {
     val wide = windowWidth() >= 700.dp
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
             Column {
                 GoHootBar(
@@ -261,8 +264,8 @@ private fun HomeScreen(
                         selected = tab == item.label, onClick = { onTab(item.label) },
                         icon = { Icon(item.icon, null) }, label = { Text(item.label) },
                         colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            indicatorColor = goHootOrange,
+                            selectedIconColor = goHootNavy,
                         ),
                     )
                 }

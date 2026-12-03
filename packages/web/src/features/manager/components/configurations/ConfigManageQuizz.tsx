@@ -1,5 +1,7 @@
 import { EVENTS } from "@razzia/common/constants"
 import AlertDialog from "@razzia/web/components/AlertDialog"
+import QuizCover from "@razzia/web/components/QuizCover"
+import Input from "@razzia/web/components/Input"
 import Button from "@razzia/web/components/Button"
 import {
   useEvent,
@@ -8,7 +10,7 @@ import {
 import { useConfig } from "@razzia/web/features/manager/contexts/config-context"
 import { useNavigate } from "@tanstack/react-router"
 import { SquarePen, Trash2, Upload } from "lucide-react"
-import { type ChangeEvent, useRef } from "react"
+import { type ChangeEvent, useRef, useState } from "react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 
@@ -24,9 +26,14 @@ const ConfigManageQuizz = ({ quizzFilter, onClearFilter }: Props) => {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const { t } = useTranslation()
 
-  const filteredQuizz = quizzFilter
+  const [search, setSearch] = useState("")
+  const sourceQuizzes = quizzFilter
     ? quizz.filter((q) => q.creatorId === quizzFilter.creatorId)
     : quizz
+
+  const filteredQuizz = sourceQuizzes.filter((q) =>
+    q.subject.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()),
+  )
 
   useEvent(EVENTS.QUIZZ.ERROR, (message) => {
     toast.error(t(message))
@@ -62,13 +69,13 @@ const ConfigManageQuizz = ({ quizzFilter, onClearFilter }: Props) => {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {quizzFilter && (
-        <div className="bg-primary/10 mb-3 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-amber-800">
+        <div className="bg-accent-soft text-on-accent mb-3 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold">
           <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
             Showing quizzes by {quizzFilter.username}
           </span>
           <button
             onClick={onClearFilter}
-            className="hover:text-primary min-h-11 shrink-0 px-2 underline transition"
+            className="hover:text-accent-ink min-h-11 shrink-0 px-2 underline transition"
           >
             Show All
           </button>
@@ -82,7 +89,7 @@ const ConfigManageQuizz = ({ quizzFilter, onClearFilter }: Props) => {
           {t("manager:quizz.create")}
         </Button>
         <Button
-          className="min-h-11 min-w-11 shrink-0 bg-gray-200 px-3 text-gray-600"
+          className="bg-panel-hover text-muted min-h-11 min-w-11 shrink-0 px-3"
           onClick={() => fileInputRef.current?.click()}
           title={t("manager:quizz.import")}
         >
@@ -96,19 +103,27 @@ const ConfigManageQuizz = ({ quizzFilter, onClearFilter }: Props) => {
           onChange={handleImport}
         />
       </div>
-      <div className="min-h-0 flex-1 space-y-2 overflow-auto p-0.5">
+      <Input
+        className="mb-4 min-h-11 w-full shrink-0"
+        aria-label={t("manager:quizz.search")}
+        placeholder={t("manager:quizz.search")}
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
+      <div className="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-auto p-0.5 sm:grid-cols-2 xl:grid-cols-3">
         {filteredQuizz.map((q) => (
           <div
             key={q.id}
-            className="flex min-h-16 w-full items-center justify-between gap-3 rounded-md py-2 pr-1.5 pl-3 outline outline-gray-300"
+            className="border-line bg-panel flex min-h-16 w-full min-w-0 flex-col items-stretch gap-3 rounded-2xl border p-3"
           >
-            <p className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+            <QuizCover />
+            <p className="min-w-0 flex-1 text-lg font-bold [overflow-wrap:anywhere]">
               {q.subject}
             </p>
-            <div className="flex shrink-0 gap-0.5">
+            <div className="flex shrink-0 justify-end gap-1">
               <button
                 aria-label={`Edit quiz ${q.subject}`}
-                className="flex size-11 items-center justify-center rounded-lg text-gray-600 hover:bg-gray-600/10"
+                className="text-muted hover:bg-solid/10 flex size-11 items-center justify-center rounded-lg"
                 onClick={() =>
                   navigate({
                     to: "/manager/quizz/$quizzId",
@@ -139,10 +154,12 @@ const ConfigManageQuizz = ({ quizzFilter, onClearFilter }: Props) => {
           </div>
         ))}
         {filteredQuizz.length === 0 && (
-          <p className="my-8 text-center text-gray-500">
-            {quizzFilter
-              ? "No quizzes found for this user"
-              : t("manager:quizz.none")}
+          <p className="text-muted my-8 text-center">
+            {search
+              ? t("manager:quizz.noMatches")
+              : quizzFilter
+                ? "No quizzes found for this user"
+                : t("manager:quizz.none")}
           </p>
         )}
       </div>

@@ -10,12 +10,12 @@ const Prepared = ({ data: { questionNumber, type, multiSelect } }: Props) => {
   const { t } = useTranslation()
 
   return (
-    <section className="conductor-compact:shrink-0 conductor-compact:basis-auto relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-3 px-4 py-3 text-center text-white">
-      <p className="text-base font-bold text-slate-200 sm:text-xl">
+    <section className="conductor-compact:shrink-0 conductor-compact:basis-auto text-foreground relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-3 px-4 py-3 text-center">
+      <p className="text-muted text-base font-bold sm:text-xl">
         {t("game:questionPrefix")}
         {questionNumber}
       </p>
-      <h2 className="conductor-compact:text-2xl text-3xl font-extrabold drop-shadow-lg sm:text-5xl">
+      <h2 className="conductor-compact:text-2xl text-3xl font-extrabold sm:text-5xl">
         {t("game:getReady")}
       </h2>
       <QuestionMode

@@ -21,9 +21,9 @@ const LanguageSwitcher = () => {
     >
       <Select.Trigger
         aria-label="Language"
-        className="focus-visible:outline-primary flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-600 hover:border-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="focus-visible:outline-primary border-line bg-panel text-muted hover:border-line flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        <Globe className="size-4 text-gray-500" />
+        <Globe className="text-muted size-4" />
         <Select.Value>{normalizedLanguage.toUpperCase()}</Select.Value>
       </Select.Trigger>
 
@@ -31,14 +31,14 @@ const LanguageSwitcher = () => {
         <Select.Content
           position="popper"
           sideOffset={4}
-          className="z-50 min-w-32 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md"
+          className="border-line bg-panel z-50 min-w-32 overflow-hidden rounded-lg border shadow-md"
         >
           <Select.Viewport className="p-1">
             {LANGUAGES.map((l) => (
               <Select.Item
                 key={l.code}
                 value={l.code}
-                className="flex cursor-pointer items-center rounded-sm px-3 py-1.5 text-sm text-gray-700 outline-none hover:bg-gray-100 focus:bg-gray-100 data-[state=checked]:font-semibold"
+                className="text-foreground hover:bg-panel-muted focus:bg-panel-muted flex cursor-pointer items-center rounded-sm px-3 py-1.5 text-sm outline-none data-[state=checked]:font-semibold"
               >
                 <Select.ItemText>{t(l.label)}</Select.ItemText>
               </Select.Item>

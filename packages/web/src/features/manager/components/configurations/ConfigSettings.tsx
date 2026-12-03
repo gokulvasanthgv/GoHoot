@@ -93,7 +93,7 @@ const ConfigSettings = () => {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="default-wallpaper"
-            className="text-sm font-semibold text-gray-700"
+            className="text-foreground text-sm font-semibold"
           >
             {t("manager:settings.defaultWallpaper")}
           </label>
@@ -118,7 +118,7 @@ const ConfigSettings = () => {
               <button
                 type="button"
                 disabled={uploadingWallpaper}
-                className="min-h-11 w-full rounded-lg bg-gray-200 px-3 py-2 text-center text-sm font-semibold text-gray-700 transition duration-150 hover:bg-gray-300 disabled:opacity-50"
+                className="bg-panel-hover text-foreground hover:bg-panel-hover min-h-11 w-full rounded-lg px-3 py-2 text-center text-sm font-semibold transition duration-150 disabled:opacity-50"
               >
                 {uploadingWallpaper
                   ? t("manager:settings.uploading")
@@ -131,7 +131,7 @@ const ConfigSettings = () => {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="default-audio"
-            className="text-sm font-semibold text-gray-700"
+            className="text-foreground text-sm font-semibold"
           >
             {t("manager:settings.defaultAudio")}
           </label>
@@ -156,7 +156,7 @@ const ConfigSettings = () => {
               <button
                 type="button"
                 disabled={uploadingAudio}
-                className="min-h-11 w-full rounded-lg bg-gray-200 px-3 py-2 text-center text-sm font-semibold text-gray-700 transition duration-150 hover:bg-gray-300 disabled:opacity-50"
+                className="bg-panel-hover text-foreground hover:bg-panel-hover min-h-11 w-full rounded-lg px-3 py-2 text-center text-sm font-semibold transition duration-150 disabled:opacity-50"
               >
                 {uploadingAudio
                   ? t("manager:settings.uploading")

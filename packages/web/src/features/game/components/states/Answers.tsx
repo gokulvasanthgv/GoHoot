@@ -228,17 +228,17 @@ const Answers = ({
 
   const statClass = isManager
     ? "conductor-round-stat"
-    : "flex flex-col items-center rounded-lg bg-black/40 px-3 py-1 text-xs font-bold sm:px-4 sm:text-lg"
+    : "flex flex-col items-center rounded-lg bg-panel-muted px-3 py-1 text-xs font-bold sm:px-4 sm:text-lg"
   const hud = (
     <div
       className={
         isManager
           ? "conductor-round-hud"
-          : "mx-auto mb-2 flex w-full max-w-7xl shrink-0 items-center justify-between gap-1 px-2 text-sm font-bold text-white sm:mb-4 sm:text-lg md:text-xl"
+          : "text-foreground mx-auto mb-2 flex w-full max-w-7xl shrink-0 items-center justify-between gap-1 px-2 text-sm font-bold sm:mb-4 sm:text-lg md:text-xl"
       }
     >
       <div className={statClass}>
-        <span className="text-[10px] text-gray-300 sm:text-sm">
+        <span className="text-muted text-[10px] sm:text-sm">
           {t("game:hud.time")}
         </span>
         <span className="font-extrabold">{cooldown}</span>
@@ -247,7 +247,7 @@ const Answers = ({
         <QuestionMode type={type} multiSelect={multiSelect ?? false} />
       )}
       <div className={statClass}>
-        <span className="text-[10px] text-gray-300 sm:text-sm">
+        <span className="text-muted text-[10px] sm:text-sm">
           {t("game:hud.answers")}
         </span>
         <span className="font-extrabold">
@@ -360,7 +360,7 @@ const Answers = ({
                         ? false
                         : selectedKeys.length === 0
                   }
-                  className="w-full touch-manipulation rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 py-2.5 text-center text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition duration-300 hover:from-emerald-600 hover:to-teal-600 active:scale-95 disabled:pointer-events-none disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 sm:py-3 sm:text-lg"
+                  className="bg-primary text-on-primary w-full touch-manipulation rounded-xl py-2.5 text-center text-sm font-bold shadow-sm transition duration-300 hover:brightness-105 active:scale-95 disabled:pointer-events-none disabled:opacity-50 sm:py-3 sm:text-lg"
                 >
                   {t("common:submit")}
                 </button>

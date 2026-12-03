@@ -260,17 +260,17 @@ const QuestionEditorMedia = () => {
       />
 
       {isUploading ? (
-        <Card className="flex min-h-36 w-full max-w-xl flex-col items-center justify-center gap-3 border border-gray-100 bg-white p-3 text-center shadow-lg">
+        <Card className="border-line bg-panel flex min-h-36 w-full max-w-xl flex-col items-center justify-center gap-3 border p-3 text-center shadow-lg">
           <Loader2 className="size-12 animate-spin text-blue-500" />
-          <p className="animate-pulse text-sm font-semibold text-gray-600">
+          <p className="text-muted animate-pulse text-sm font-semibold">
             Processing and uploading media...
           </p>
         </Card>
       ) : (
         <>
-          <Card className="flex w-full max-w-xl flex-col gap-3 border border-gray-200 bg-white p-3 shadow-sm sm:p-4">
+          <Card className="border-line bg-panel flex w-full max-w-xl flex-col gap-3 border p-3 shadow-sm sm:p-4">
             <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_8rem]">
-              <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-gray-700">
+              <label className="text-foreground flex min-w-0 flex-col gap-1.5 text-sm font-semibold">
                 {t("quizz:editor.mediaUrl")}
                 <Input
                   type="url"
@@ -282,13 +282,13 @@ const QuestionEditorMedia = () => {
                   onChange={handleChangeMedia}
                 />
               </label>
-              <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-gray-700">
+              <label className="text-foreground flex min-w-0 flex-col gap-1.5 text-sm font-semibold">
                 {t("quizz:editor.mediaType")}
                 <select
                   value={questionMedia?.type ?? "image"}
                   onChange={handleChangeMediaType}
                   disabled={!questionMedia?.url}
-                  className="min-h-11 min-w-0 rounded-lg border border-gray-300 bg-white px-2 text-base disabled:bg-gray-100"
+                  className="border-line bg-panel disabled:bg-panel-muted min-h-11 min-w-0 rounded-lg border px-2 text-base"
                 >
                   <option value="image">
                     {t("quizz:question.media.image")}
@@ -306,7 +306,7 @@ const QuestionEditorMedia = () => {
               <Button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="min-h-11 bg-indigo-50 px-3 py-2 text-sm text-indigo-700 hover:bg-indigo-100"
+                className="bg-accent-soft text-on-accent hover:bg-accent-soft min-h-11 px-3 py-2 text-sm"
               >
                 {t("quizz:editor.browseMedia")}
               </Button>
@@ -319,7 +319,7 @@ const QuestionEditorMedia = () => {
                   {t("common:delete")}
                 </Button>
               )}
-              <span className="hidden text-sm text-gray-600 lg:inline">
+              <span className="text-muted hidden text-sm lg:inline">
                 Drop an image, video, or audio file here
               </span>
             </div>

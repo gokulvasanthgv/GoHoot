@@ -46,14 +46,14 @@ const ConfigTrash = () => {
         {trash?.map((q) => (
           <div
             key={q.id}
-            className="flex w-full items-center justify-between rounded-md bg-white px-3 py-2 outline outline-gray-300"
+            className="bg-panel outline-line flex w-full items-center justify-between rounded-md px-3 py-2 outline"
           >
             <div className="min-w-0 flex-1">
-              <p className="truncate font-semibold text-gray-800">
+              <p className="text-foreground truncate font-semibold">
                 {q.subject}
               </p>
               {q.deletedAt && (
-                <p className="text-[10px] text-gray-400">
+                <p className="text-muted text-[10px]">
                   Deleted: {formatDate(q.deletedAt)}
                 </p>
               )}
@@ -61,7 +61,7 @@ const ConfigTrash = () => {
 
             <div className="flex shrink-0 gap-1">
               <button
-                className="rounded-sm p-2 text-gray-600 transition hover:bg-gray-100"
+                className="text-muted hover:bg-panel-muted rounded-sm p-2 transition"
                 onClick={handleRestore(q.id)}
                 title={t("manager:quizz.restore") || "Restore Quiz"}
               >
@@ -97,7 +97,7 @@ const ConfigTrash = () => {
         ))}
 
         {(!trash || trash.length === 0) && (
-          <p className="my-8 text-center text-gray-500">
+          <p className="text-muted my-8 text-center">
             {t("manager:quizz.trashEmpty") || "Trash is empty"}
           </p>
         )}

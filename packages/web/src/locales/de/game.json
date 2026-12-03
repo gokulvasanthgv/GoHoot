@@ -51,5 +51,7 @@
     "order": "In Reihenfolge bringen",
     "slide": "Folie",
     "quiz": "Multiple Choice"
-  }
+  },
+  "readyToPlay": "Bereit zum Spielen?",
+  "joinNextQuiz": "Nimm an deinem nächsten Quiz teil."
 }

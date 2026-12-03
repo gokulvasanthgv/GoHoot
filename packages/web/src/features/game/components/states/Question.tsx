@@ -43,15 +43,15 @@ const Question = ({
         {!hideText && (
           <QuestionHeading
             question={question}
-            className="anim-show conductor-compact:rounded-xl conductor-compact:bg-black/35 conductor-compact:p-3 w-full px-2"
+            className="anim-show conductor-compact:rounded-xl conductor-compact:bg-transparent conductor-compact:p-3 w-full px-2"
           />
         )}
 
         {doublePoints && (
-          <div className="animate-double-points conductor-compact:my-0 conductor-compact:px-3 conductor-compact:py-1 conductor-compact:text-xs my-1 flex shrink-0 items-center gap-2 rounded-full border border-yellow-300/30 bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 px-6 py-2 text-sm font-black tracking-wider text-white uppercase shadow-[0_0_20px_rgba(245,158,11,0.5)] select-none sm:text-base">
-            <Sparkles className="animate-spin-slow size-4 text-yellow-100" />
+          <div className="animate-double-points conductor-compact:my-0 conductor-compact:px-3 conductor-compact:py-1 conductor-compact:text-xs bg-accent-soft text-on-accent my-1 flex shrink-0 items-center gap-2 rounded-full border border-yellow-300/30 px-6 py-2 text-sm font-black tracking-wider uppercase shadow-[0_0_20px_rgba(245,158,11,0.5)] select-none sm:text-base">
+            <Sparkles className="animate-spin-slow text-on-accent size-4" />
             Double Points
-            <Sparkles className="animate-spin-slow size-4 text-yellow-100" />
+            <Sparkles className="animate-spin-slow text-on-accent size-4" />
           </div>
         )}
 
@@ -85,7 +85,7 @@ const Question = ({
                 </div>
               </div>
             ) : type === "puzzle" ? (
-              <div className="puzzle-container-card conductor-compact:p-2 mt-2 rounded-2xl border border-slate-700/50 bg-slate-900/80 p-4 shadow-2xl backdrop-blur-md">
+              <div className="puzzle-container-card conductor-compact:p-2 border-line/50 bg-solid/80 mt-2 rounded-2xl border p-4 shadow-2xl">
                 <div className="conductor-compact:min-w-0 conductor-compact:grid-cols-4 conductor-compact:gap-2 grid min-w-[140px] grid-cols-2 gap-3 sm:min-w-[180px]">
                   {Array.from({ length: count }).map((_, i) => {
                     const animClass =

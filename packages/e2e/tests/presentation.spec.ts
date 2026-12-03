@@ -35,7 +35,7 @@ const playingAnnouncement = async (page: Page) =>
 const expectCustomWallpaper = async (page: Page) => {
   const layer = page.locator("[data-game-wallpaper]")
   await expect(layer.locator("img")).toHaveAttribute("src", wallpaperUrl)
-  await expect(layer.locator("div")).toHaveCSS("opacity", "0.65")
+  await expect(layer.locator("img")).toHaveCSS("opacity", "0.15")
 }
 
 const whiteContrast = (background: string) => {
@@ -155,6 +155,95 @@ test("conductor colours, response charts, player controls, and music work across
       .getByRole("button", { name: "Mute background music", exact: true })
       .click()
     await expect.poll(() => playingMusic(guest)).toEqual([])
+    for (const theme of ["dark", "light"]) {
+      await page
+        .getByRole("combobox", { name: "Appearance", exact: true })
+        .selectOption(theme)
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
+      await page
+        .getByRole("button", { name: "Start Game", exact: true })
+        .click()
+      const settings = page.getByRole("alertdialog", {
+        name: "Pre-Game Settings",
+        exact: true,
+      })
+
+      for (const mode of ["Classic Mode", "Accuracy Mode"]) {
+        const selected = settings.getByRole("button", {
+          name: new RegExp(mode, "u"),
+        })
+        await selected.click()
+        await expect(selected).toHaveAttribute("aria-pressed", "true")
+        await expect(selected).toHaveCSS(
+          "background-color",
+          theme === "dark" ? "rgb(57, 85, 107)" : "rgb(255, 240, 222)",
+        )
+        const colours = await selected.evaluate((element) => ({
+          background: getComputedStyle(element).backgroundColor,
+          text: [
+            ...element.querySelectorAll(".text-foreground, .text-muted, svg"),
+          ].map((node) => getComputedStyle(node).color),
+        }))
+        const luminance = (color: string) => {
+          const channels = (color.match(/[\d.]+/gu) ?? [])
+            .slice(0, 3)
+            .map(Number)
+            .map((channel) => {
+              const value = channel / 255
+
+              return value <= 0.04045
+                ? value / 12.92
+                : ((value + 0.055) / 1.055) ** 2.4
+            })
+
+          return (
+            0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+          )
+        }
+        const contrast = (foreground: string, background: string) => {
+          const first = luminance(foreground)
+          const second = luminance(background)
+
+          return (
+            (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05)
+          )
+        }
+        expect(colours.text.length).toBeGreaterThan(2)
+        for (const foreground of colours.text) {
+          expect(
+            contrast(foreground, colours.background),
+          ).toBeGreaterThanOrEqual(4.5)
+        }
+        const badges = await settings
+          .locator(".bg-accent-soft > svg")
+          .evaluateAll((icons) =>
+            icons.map((icon) => ({
+              foreground: getComputedStyle(icon).color,
+              background: getComputedStyle(icon.parentElement ?? icon)
+                .backgroundColor,
+            })),
+          )
+        expect(badges).toHaveLength(4)
+        for (const badge of badges) {
+          expect(
+            contrast(badge.foreground, badge.background),
+          ).toBeGreaterThanOrEqual(4.5)
+        }
+        await settings.screenshot({
+          path: testInfo.outputPath(
+            `pre-game-${theme}-${mode.startsWith("Classic") ? "classic" : "accuracy"}.png`,
+          ),
+          animations: "disabled",
+        })
+      }
+      await settings.getByRole("button", { name: /Classic Mode/u }).click()
+      await settings
+        .getByRole("button", { name: "Cancel", exact: true })
+        .click()
+    }
+    await page
+      .getByRole("combobox", { name: "Appearance", exact: true })
+      .selectOption("system")
     await page.getByRole("button", { name: "Start Game", exact: true }).click()
     await page.getByLabel("Double time").check()
     await Promise.all([
@@ -198,6 +287,41 @@ test("conductor colours, response charts, player controls, and music work across
       expect(
         Math.abs(shape.y + shape.height / 2 - tile.y - tile.height / 2),
       ).toBeLessThan(2)
+    }
+
+    for (const client of [page, guest]) {
+      const tiles = client.locator(".answer-grid .answer-option")
+      const identities = () =>
+        tiles.evaluateAll((options) =>
+          options.map((option) => ({
+            fill: getComputedStyle(option).backgroundColor,
+            label: getComputedStyle(option).color,
+            shape: option
+              .querySelector("[data-answer-shape]")
+              ?.getAttribute("data-answer-shape"),
+          })),
+        )
+      const original = await identities()
+
+      for (const theme of ["dark", "light"]) {
+        await client
+          .getByRole("combobox", { name: "Appearance", exact: true })
+          .selectOption(theme)
+        await expect(client.locator("html")).toHaveAttribute(
+          "data-theme",
+          theme,
+        )
+        expect(await identities()).toEqual(original)
+        await expect(client.locator(".live-question")).toHaveCSS(
+          "color",
+          theme === "dark" ? "rgb(246, 250, 254)" : "rgb(21, 27, 45)",
+        )
+        await client.screenshot({
+          path: testInfo.outputPath(
+            `${client === page ? "conductor" : "attendee"}-${theme}.png`,
+          ),
+        })
+      }
     }
 
     const conductorTiles = page.locator("main .answer-option")
@@ -491,10 +615,10 @@ test("conductor colours, response charts, player controls, and music work across
       .getByRole("alertdialog")
       .getByRole("button", { name: "Start", exact: true })
       .click()
-    await expect(page.locator("[data-game-wallpaper] img")).toHaveAttribute(
-      "src",
-      baseWallpaperPattern,
-    )
+    await expect(page.locator("[data-game-wallpaper]")).toHaveCount(0)
+    await expect(
+      page.locator("[data-conductor] [data-abstract-background]"),
+    ).toBeVisible()
     await test.step("The podium keeps rank heights and aligns the bases during resize", () =>
       verifyPodiumLayout(page, browser))
   } finally {

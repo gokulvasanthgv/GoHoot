@@ -91,6 +91,7 @@ internal fun InteractiveAnswers(
 @Composable
 private fun AnswerAction(label: String, tag: String, enabled: Boolean, submit: () -> Unit) {
     androidx.compose.material3.Button(
+        colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = goHootOrange, contentColor = goHootNavy),
         onClick = submit, enabled = enabled, shape = pill,
         modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).testTag(tag),
     ) { Text(label) }
@@ -232,7 +233,7 @@ internal fun SoloScreen(model: GameModel, game: SoloGame) {
     val q = game.question
     val next = if (game.index == game.quiz.questions.lastIndex) "Finish quiz" else "Next question"
     BackHandler(onBack = back)
-    Scaffold(topBar = {
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, topBar = {
         GoHootBar(game.quiz.subject, back, actions = {
             if (result == null) QuizSettingsButton { settings = true }
         })

@@ -16,5 +16,11 @@
   "save": "Speichern",
   "seconds": "Sek",
   "skip": "Überspringen",
-  "submit": "Absenden"
+  "submit": "Absenden",
+  "appearance": "Darstellung",
+  "theme": {
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  }
 }

@@ -70,7 +70,7 @@ const PlayerAuthPage = () => {
       <Room />
       <Link
         to="/manager"
-        className="cursor-pointer text-sm font-semibold text-white/80 underline transition hover:text-white"
+        className="text-foreground/80 hover:text-foreground cursor-pointer text-sm font-semibold underline transition"
       >
         Sign In / Sign Up
       </Link>

@@ -27,7 +27,7 @@ const GameAudioControls = () => {
   const SoundIcon = sounds ? Volume2 : VolumeX
 
   return (
-    <div className="flex items-center gap-0.5 rounded-lg bg-slate-950/70 px-1 text-white backdrop-blur-sm">
+    <div className="bg-solid flex items-center gap-0.5 rounded-lg px-1 text-white">
       <button
         type="button"
         className={iconButton}

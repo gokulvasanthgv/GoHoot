@@ -56,8 +56,15 @@ const Room = () => {
   }, [pin, isConnected, socket, setInviteCode])
 
   return (
-    <Card className="border-gray-150 flex w-full max-w-sm flex-col items-center rounded-2xl border bg-white/95 p-6 shadow-2xl backdrop-blur-md sm:p-8">
-      <p className="mb-4 text-center text-lg font-bold tracking-wide text-gray-700 uppercase">
+    <Card
+      data-pale-panel=""
+      className="border-line bg-panel flex w-full max-w-sm flex-col items-center rounded-2xl border p-6 shadow-2xl sm:p-8"
+    >
+      <h1 className="mb-2 text-center text-3xl font-extrabold">
+        {t("game:readyToPlay")}
+      </h1>
+      <p className="text-muted mb-6 text-center">{t("game:joinNextQuiz")}</p>
+      <p className="text-foreground mb-4 text-center text-lg font-bold tracking-wide uppercase">
         {t("game:pinLabel") || "PIN Code"}
       </p>
       <PinInput

@@ -39,7 +39,7 @@ const QuestionEditorConfig = () => {
   }
 
   return (
-    <section className="flex min-w-0 flex-col gap-5 rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:p-4">
+    <section className="border-line bg-panel flex min-w-0 flex-col gap-5 rounded-xl border p-3 shadow-sm sm:p-4">
       <ConfigSection title="Question Type">
         <ConfigField>
           <ConfigField.Label
@@ -51,7 +51,7 @@ const QuestionEditorConfig = () => {
             aria-label="Question type"
             value={currentQuestion.type || "quiz"}
             onChange={handleTypeChange}
-            className="min-h-11 w-full min-w-0 rounded-lg border border-gray-200 bg-white p-2 text-base text-gray-700 outline-none hover:border-gray-300 focus:border-indigo-500"
+            className="border-line bg-panel text-foreground hover:border-line focus:border-primary min-h-11 w-full min-w-0 rounded-lg border p-2 text-base outline-none"
           >
             <option value="quiz">Quiz Question</option>
             <option value="true_or_false">True or False</option>
@@ -74,7 +74,7 @@ const QuestionEditorConfig = () => {
               aria-label="Slide text"
               value={currentQuestion.text || ""}
               onChange={(e) => handleUpdateQuestion("text")(e.target.value)}
-              className="h-24 w-full resize-y rounded-lg border border-gray-200 p-2 text-base text-gray-700 outline-none hover:border-gray-300 focus:border-indigo-500"
+              className="border-line text-foreground hover:border-line focus:border-primary h-24 w-full resize-y rounded-lg border p-2 text-base outline-none"
               placeholder="Enter slide content..."
             />
             <ConfigField.Description>
@@ -120,7 +120,7 @@ const QuestionEditorConfig = () => {
 
           <ConfigField>
             <ConfigField.Label
-              icon={<Sparkles className="size-4 text-indigo-500" />}
+              icon={<Sparkles className="text-accent-ink size-4" />}
               label="Points Modifier"
             />
             <div className="mt-2.5 flex items-center">
@@ -133,8 +133,8 @@ const QuestionEditorConfig = () => {
                   }
                   className="peer sr-only"
                 />
-                <div className="relative h-5 w-9 rounded-full bg-gray-200 peer-checked:bg-indigo-600 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 after:absolute after:top-[2px] after:left-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
-                <span className="ml-3 text-sm font-semibold text-gray-700">
+                <div className="bg-panel-hover peer-checked:bg-primary peer-focus-visible:ring-primary after:border-line after:bg-panel relative h-5 w-9 rounded-full peer-focus-visible:ring-2 after:absolute after:top-[2px] after:left-[2px] after:h-4 after:w-4 after:rounded-full after:border after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
+                <span className="text-foreground ml-3 text-sm font-semibold">
                   Double Points
                 </span>
               </label>

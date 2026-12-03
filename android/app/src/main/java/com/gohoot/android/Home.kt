@@ -109,18 +109,20 @@ internal fun JoinScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 18.dp, Alignment.CenterVertically),
         ) {
-            if (!compact) JoinArt()
-            Text("Join a game", Modifier.semantics { heading() },
-                style = if (compact) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.displayMedium,
-                textAlign = TextAlign.Center)
+            Text("Ready to play?", Modifier.fillMaxWidth().semantics { heading() },
+                style = if (compact) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.displayMedium)
+            Supporting("Join your next quiz.", Modifier.fillMaxWidth())
             if (address == null) {
                 Secondary("Set server", setServer, Modifier.fillMaxWidth())
             } else if (!model.connected) {
                 Supporting("Connecting to " + model.server?.origin?.host.orEmpty())
             }
+            PalePanel {
+                Surface(Modifier.fillMaxWidth(), shape = panelShape, color = goHootIce, contentColor = goHootNavy) {
+                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             OutlinedTextField(
                 value = room, onValueChange = { room = it.take(2048); attempted = false },
-                modifier = Modifier.fillMaxWidth().testTag("room_code"), label = { Text("Room code") },
+                modifier = Modifier.fillMaxWidth().testTag("room_code"), label = { Text("Room code or invite link") },
                 shape = RoundedCornerShape(12.dp), singleLine = true,
                 isError = attempted && parseInvite(room) == null,
                 supportingText = if (attempted && parseInvite(room) == null) {
@@ -130,56 +132,18 @@ internal fun JoinScreen(
             )
             OutlinedTextField(
                 nickname, { nickname = it.take(20); attempted = false },
-                modifier = Modifier.fillMaxWidth().testTag("nickname"), label = { Text("Nickname") },
+                modifier = Modifier.fillMaxWidth().testTag("nickname"), label = { Text("Your name") },
                 shape = RoundedCornerShape(12.dp), singleLine = true, isError = attempted && nickname.isBlank(),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { join() }),
             )
             Primary("Join game", join, Modifier.fillMaxWidth().testTag("join_game"), enabled = !model.busy)
+                    }
+                }
+            }
             if (model.user == null) TextButton(onClick = {
                 if (address == null) setServer() else auth()
             }) { Text("Sign in", style = MaterialTheme.typography.titleMedium) }
-        }
-    }
-}
-
-@Composable
-private fun JoinArt() {
-    val colors = MaterialTheme.colorScheme
-    Box(Modifier.size(164.dp, 125.dp).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
-        Surface(
-            Modifier.align(Alignment.CenterEnd).padding(top = 16.dp, end = 8.dp).size(82.dp).rotate(18f),
-            shape = tileShape, color = Color(0xFFFFB300),
-        ) {
-            Canvas(Modifier.padding(19.dp).fillMaxSize()) {
-                val c = center
-                val r = size.minDimension / 2
-                val d = r * 0.27f
-                val star = Path().apply {
-                    moveTo(c.x, c.y - r)
-                    quadraticTo(c.x + d, c.y - d, c.x + r, c.y)
-                    quadraticTo(c.x + d, c.y + d, c.x, c.y + r)
-                    quadraticTo(c.x - d, c.y + d, c.x - r, c.y)
-                    quadraticTo(c.x - d, c.y - d, c.x, c.y - r)
-                    close()
-                }
-                drawPath(star, Color(0xFF442100))
-            }
-        }
-        Surface(Modifier.align(Alignment.CenterStart).padding(start = 12.dp, bottom = 16.dp)
-            .size(88.dp).rotate(-13f), shape = tileShape, color = Color(0xFFFFB68F)) {
-            Box(contentAlignment = Alignment.Center) {
-                Text("?", color = Color(0xFF542001), fontWeight = FontWeight.Black, fontSize = 54.sp)
-            }
-        }
-        Canvas(Modifier.align(Alignment.TopEnd).padding(end = 14.dp).size(37.dp)) {
-            val gold = Color(0xFFFFB300)
-            drawLine(gold, Offset(size.width * .17f, size.height * .44f),
-                Offset(size.width * .21f, 3f), 4.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
-            drawLine(gold, Offset(size.width * .49f, size.height * .51f),
-                Offset(size.width * .71f, size.height * .2f), 4.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
-            drawLine(gold, Offset(size.width * .67f, size.height * .76f),
-                Offset(size.width * .97f, size.height * .68f), 4.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
         }
     }
 }
@@ -191,7 +155,7 @@ internal fun ServerScreen(model: GameModel, proposed: String?, back: () -> Unit,
     }
     val focus = LocalFocusManager.current
     val connect = { focus.clearFocus(); model.saveServer(address, done) }
-    Scaffold(topBar = { GoHootBar("GoHoot server", back) }) { padding ->
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, topBar = { GoHootBar("GoHoot server", back) }) { padding ->
         PageColumn(Modifier.padding(padding), maxWidth = 500) {
             Heading("Connect to GoHoot")
             Supporting("Enter the address you use to open GoHoot in a browser.")
@@ -209,7 +173,7 @@ internal fun ServerScreen(model: GameModel, proposed: String?, back: () -> Unit,
 
 @Composable
 internal fun SettingsScreen(model: GameModel, back: () -> Unit, server: () -> Unit) {
-    Scaffold(topBar = { GoHootBar("Settings", back) }) { padding ->
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, topBar = { GoHootBar("Settings", back) }) { padding ->
         PageColumn(Modifier.padding(padding)) {
             SectionHeading("Server")
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
@@ -267,7 +231,7 @@ internal fun AuthScreen(model: GameModel, back: () -> Unit, done: () -> Unit) {
         if (mode == "Reset password") model.forgotPassword(username) { mode = "Sign in" }
         else model.login(username, password, mode == "Create account", done)
     }
-    Scaffold(topBar = { GoHootBar(mode, back) }) { padding ->
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, topBar = { GoHootBar(mode, back) }) { padding ->
         PageColumn(Modifier.padding(padding), maxWidth = 480) {
             Heading(mode)
             if (mode == "Reset password") Supporting("Ask a server administrator to reset your password.")
@@ -305,7 +269,7 @@ internal fun AccountScreen(model: GameModel, back: () -> Unit) {
     var current by remember { mutableStateOf("") }
     var next by remember { mutableStateOf("") }
     var confirm by remember { mutableStateOf("") }
-    Scaffold(topBar = { GoHootBar("Account", back) }) { padding ->
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, topBar = { GoHootBar("Account", back) }) { padding ->
         if (user == null) EmptyPane("Signed out", "Sign in again to open your account.")
         else PageColumn(Modifier.padding(padding), maxWidth = 480) {
             Heading(user.username)

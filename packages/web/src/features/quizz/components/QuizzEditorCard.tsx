@@ -1,3 +1,5 @@
+import AnswerShape from "@razzia/web/features/game/components/AnswerShape"
+import { ANSWERS_COLORS } from "@razzia/web/features/game/utils/constants"
 import { MAX_ANSWER_LENGTH, MEDIA_TYPES } from "@razzia/common/constants"
 import type { QuestionMedia } from "@razzia/common/types/game"
 import { getYoutubeId } from "@razzia/web/components/QuestionMedia"
@@ -28,11 +30,11 @@ const SlideMedia = ({ media }: { media?: QuestionMedia }) => {
       )
     }
 
-    return <Video className="mx-auto size-10 text-gray-400" />
+    return <Video className="text-muted mx-auto size-10" />
   }
 
   if (media?.type === MEDIA_TYPES.AUDIO) {
-    return <Music className="mx-auto size-10 text-gray-400" />
+    return <Music className="text-muted mx-auto size-10" />
   }
 
   return null
@@ -68,7 +70,7 @@ const QuizzEditorCard = ({
       id={`question-card-${question.id}`}
       className={twMerge(
         clsx(
-          "group relative flex min-w-0 items-center rounded-lg border-2 border-gray-200 bg-white lg:h-36",
+          "group border-line bg-panel relative flex min-w-0 items-center rounded-lg border-2 lg:h-36",
           {
             "border-primary": isActive,
             "border-red-500 ring-2 ring-red-100": hasOversizedAnswers,
@@ -81,7 +83,7 @@ const QuizzEditorCard = ({
         type="button"
         aria-current={isActive ? "step" : undefined}
         onClick={onClick}
-        className="flex min-h-11 min-w-0 flex-1 flex-col justify-center gap-1 rounded-lg px-2 py-2 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 lg:h-full lg:justify-between lg:px-3"
+        className="focus-visible:outline-primary flex min-h-11 min-w-0 flex-1 flex-col justify-center gap-1 rounded-lg px-2 py-2 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 lg:h-full lg:justify-between lg:px-3"
       >
         <span
           className={clsx(
@@ -89,7 +91,7 @@ const QuizzEditorCard = ({
             canDelete && "lg:pr-5",
           )}
         >
-          <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-gray-500 lg:text-xs">
+          <span className="text-muted flex shrink-0 items-center gap-1.5 text-sm font-semibold lg:text-xs">
             {index + 1}
             {hasOversizedAnswers && (
               <span
@@ -101,7 +103,7 @@ const QuizzEditorCard = ({
             )}
           </span>
           <span
-            className="min-w-0 flex-1 text-sm font-semibold [overflow-wrap:anywhere] text-gray-700 lg:truncate lg:text-xs"
+            className="text-foreground min-w-0 flex-1 text-sm font-semibold [overflow-wrap:anywhere] lg:truncate lg:text-xs"
             title={question.question}
           >
             {question.question || t("quizz:noQuestionYet")}
@@ -125,12 +127,15 @@ const QuizzEditorCard = ({
                   : undefined
               }
               className={clsx(
-                "flex h-4 flex-1 items-center rounded-md border border-gray-300 px-0.5",
+                "flex h-4 flex-1 items-center rounded-md border border-white/30 px-0.5",
+                ANSWERS_COLORS[i],
                 {
-                  "border-red-500 bg-red-100": oversizedAnswers.includes(i),
+                  "border-red-500 ring-1 ring-red-500":
+                    oversizedAnswers.includes(i),
                 },
               )}
             >
+              <AnswerShape index={i} className="size-2.5" />
               {(question.solutions ?? []).includes(i) && (
                 <span className="ml-auto size-1.5 rounded-full bg-green-400" />
               )}
@@ -145,7 +150,7 @@ const QuizzEditorCard = ({
             <button
               type="button"
               aria-label={t("quizz:question.deleteQuestion")}
-              className="grid size-11 shrink-0 place-items-center rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-600 lg:absolute lg:top-1 lg:right-1 lg:bg-white lg:group-focus-within:opacity-100 lg:group-hover:opacity-100 lg:pointer-fine:size-7 lg:pointer-fine:opacity-0"
+              className="text-muted lg:bg-panel grid size-11 shrink-0 place-items-center rounded-lg hover:bg-red-50 hover:text-red-600 lg:absolute lg:top-1 lg:right-1 lg:group-focus-within:opacity-100 lg:group-hover:opacity-100 lg:pointer-fine:size-7 lg:pointer-fine:opacity-0"
             >
               <Trash2 className="size-4" aria-hidden="true" />
             </button>

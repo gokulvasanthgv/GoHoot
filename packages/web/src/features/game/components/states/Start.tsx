@@ -40,7 +40,7 @@ const Start = ({ data: { time, subject } }: Props) => {
               transform: `rotate(${45 * (time - cooldown)}deg)`,
             }}
           ></div>
-          <span className="relative leading-none font-bold text-white drop-shadow-md">
+          <span className="text-on-primary relative leading-none font-bold drop-shadow-md">
             {cooldown}
           </span>
         </div>

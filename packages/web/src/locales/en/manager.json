@@ -24,7 +24,9 @@
     "permanentlyDeleted": "Quiz permanently deleted",
     "deletePermanentTitle": "Delete Quiz Permanently",
     "deletePermanentConfirm": "Permanently delete \"{{name}}\" and its unused uploaded media?",
-    "trashEmpty": "Trash is empty"
+    "trashEmpty": "Trash is empty",
+    "search": "Search quizzes",
+    "noMatches": "No quizzes match this search."
   },
   "result": {
     "delete": "Delete result",

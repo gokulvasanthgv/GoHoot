@@ -7,9 +7,9 @@ const ResultModalStats = () => {
   const { t } = useTranslation()
 
   return (
-    <div className="flex shrink-0 divide-x divide-gray-200 border-b border-gray-200 bg-gray-50">
+    <div className="divide-line border-line bg-canvas flex shrink-0 divide-x border-b">
       <div className="flex flex-1 items-center justify-between px-5 py-3">
-        <p className="text-xs text-gray-500">
+        <p className="text-muted text-xs">
           {t("manager:result.stats.correctAnswers")}
         </p>
         <div className="flex items-center gap-2">
@@ -43,7 +43,7 @@ const ResultModalStats = () => {
       </div>
 
       <div className="flex flex-1 items-center justify-between px-5 py-3">
-        <p className="text-xs text-gray-500">
+        <p className="text-muted text-xs">
           {t("manager:result.stats.playersAnswered")}
         </p>
         <div className="flex items-center gap-2">

@@ -16,5 +16,11 @@
   "save": "Guardar",
   "seconds": "seg",
   "skip": "Omitir",
-  "submit": "Enviar"
+  "submit": "Enviar",
+  "appearance": "Apariencia",
+  "theme": {
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  }
 }

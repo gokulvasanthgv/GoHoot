@@ -61,8 +61,8 @@ const QuestionMode = ({
       className={clsx(
         "inline-flex w-fit max-w-full items-center self-center text-center font-extrabold",
         animated
-          ? "conductor-compact:py-2 flex-col gap-2 rounded-2xl bg-amber-100 px-6 py-3 text-lg text-amber-950 shadow-xl sm:text-2xl"
-          : "conductor-compact:px-2 conductor-compact:py-0.5 conductor-compact:text-xs gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-sm text-amber-950 shadow-sm sm:text-base",
+          ? "conductor-compact:py-2 bg-accent-soft text-on-accent flex-col gap-2 rounded-2xl px-6 py-3 text-lg shadow-xl sm:text-2xl"
+          : "conductor-compact:px-2 conductor-compact:py-0.5 conductor-compact:text-xs bg-accent-soft text-on-accent gap-1.5 rounded-full px-3 py-1 text-sm shadow-sm sm:text-base",
         className,
       )}
     >

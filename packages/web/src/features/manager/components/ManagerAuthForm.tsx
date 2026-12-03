@@ -82,11 +82,11 @@ const ManagerAuthForm = ({ onSignIn, onSignUp }: Props) => {
 
   if (isForgotPasswordMode) {
     return (
-      <Card className="w-full max-w-sm overflow-hidden bg-white/95 p-6 shadow-2xl backdrop-blur-md">
-        <h3 className="mb-2 text-center text-lg font-bold text-gray-800">
+      <Card className="bg-panel/95 w-full max-w-sm overflow-hidden p-6 shadow-2xl">
+        <h3 className="text-foreground mb-2 text-center text-lg font-bold">
           Forgot Password
         </h3>
-        <p className="mb-6 text-center text-sm text-gray-500">
+        <p className="text-muted mb-6 text-center text-sm">
           Enter your username to request a password reset from the
           administrator.
         </p>
@@ -99,7 +99,7 @@ const ManagerAuthForm = ({ onSignIn, onSignUp }: Props) => {
           transition={{ duration: 0.3 }}
         >
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold tracking-wider text-gray-400 uppercase">
+            <label className="text-muted text-xs font-semibold tracking-wider uppercase">
               {t("manager:username", "Username")}
             </label>
             <Input
@@ -122,7 +122,7 @@ const ManagerAuthForm = ({ onSignIn, onSignUp }: Props) => {
           <button
             type="button"
             onClick={() => setIsForgotPasswordMode(false)}
-            className="mt-2 text-center text-xs font-semibold text-gray-500 hover:text-gray-700"
+            className="text-muted hover:text-foreground mt-2 text-center text-xs font-semibold"
           >
             Back to Sign In
           </button>
@@ -132,15 +132,15 @@ const ManagerAuthForm = ({ onSignIn, onSignUp }: Props) => {
   }
 
   return (
-    <Card className="w-full max-w-sm overflow-hidden bg-white/95 p-6 shadow-2xl backdrop-blur-md">
-      <div className="mb-6 flex rounded-lg border-b border-gray-100 bg-gray-50 p-1">
+    <Card className="bg-panel/95 w-full max-w-sm overflow-hidden p-6 shadow-2xl">
+      <div className="border-line bg-canvas mb-6 flex rounded-lg border-b p-1">
         <button
           type="button"
           onClick={() => setIsSignUpMode(false)}
           className={`flex-1 rounded-md py-2 text-center text-sm font-semibold transition-all duration-200 ${
             !isSignUpMode
-              ? "bg-white text-gray-800 shadow-sm"
-              : "text-gray-400 hover:text-gray-600"
+              ? "bg-panel text-foreground shadow-sm"
+              : "text-muted hover:text-muted"
           }`}
         >
           {t("manager:signIn", "Sign In")}
@@ -150,8 +150,8 @@ const ManagerAuthForm = ({ onSignIn, onSignUp }: Props) => {
           onClick={() => setIsSignUpMode(true)}
           className={`flex-1 rounded-md py-2 text-center text-sm font-semibold transition-all duration-200 ${
             isSignUpMode
-              ? "bg-white text-gray-800 shadow-sm"
-              : "text-gray-400 hover:text-gray-600"
+              ? "bg-panel text-foreground shadow-sm"
+              : "text-muted hover:text-muted"
           }`}
         >
           {t("manager:signUp", "Sign Up")}
@@ -166,7 +166,7 @@ const ManagerAuthForm = ({ onSignIn, onSignUp }: Props) => {
         transition={{ duration: 0.3 }}
       >
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold tracking-wider text-gray-400 uppercase">
+          <label className="text-muted text-xs font-semibold tracking-wider uppercase">
             {t("manager:username", "Username")}
           </label>
           <Input
@@ -181,14 +181,14 @@ const ManagerAuthForm = ({ onSignIn, onSignUp }: Props) => {
 
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold tracking-wider text-gray-400 uppercase">
+            <label className="text-muted text-xs font-semibold tracking-wider uppercase">
               {t("manager:password") || "Password"}
             </label>
             {!isSignUpMode && (
               <button
                 type="button"
                 onClick={() => setIsForgotPasswordMode(true)}
-                className="text-primary text-xs font-medium hover:underline"
+                className="text-accent-ink text-xs font-medium hover:underline"
               >
                 Forgot Password?
               </button>

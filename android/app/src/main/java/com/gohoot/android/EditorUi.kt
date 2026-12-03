@@ -72,7 +72,7 @@ internal fun EditorScreen(model: GameModel, back: () -> Unit, saved: () -> Unit)
         else back()
     }
     BackHandler(onBack = previous)
-    Scaffold(
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
             GoHootBar("Edit quiz", previous, actions = {
                 TextButton(onClick = { model.saveQuiz(saved) }, enabled = !model.busy) { Text("Save") }
@@ -217,7 +217,9 @@ private fun QuestionEditor(
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             OutlinedTextField(value, { text ->
                                 draft = draft.copy(answers = draft.choices.mapIndexed { i, s -> if (i == option) text.take(65) else s })
-                            }, Modifier.weight(1f), label = { Text("Answer " + optionLabel(option)) }, maxLines = 2)
+                            }, Modifier.weight(1f), label = { Text("Answer " + optionLabel(option)) },
+                                leadingIcon = { OptionGlyph(option, color = answerColors[option % answerColors.size], diameter = 24.dp) },
+                                maxLines = 2)
                             if (type != "puzzle") FilterChip(option in draft.correctChoices, {
                                 val current = draft.correctChoices
                                 val next = if (type == "true_or_false") listOf(option)

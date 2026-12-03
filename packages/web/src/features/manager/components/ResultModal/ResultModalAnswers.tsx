@@ -43,23 +43,23 @@ const MediaPreview = ({ media }: { media?: QuestionMedia }) => {
     }
 
     return (
-      <div className="flex h-16 w-24 items-center justify-center rounded-lg bg-gray-200 md:h-38 md:w-full">
-        <Video className="size-6 text-gray-400 md:size-10" />
+      <div className="bg-panel-hover flex h-16 w-24 items-center justify-center rounded-lg md:h-38 md:w-full">
+        <Video className="text-muted size-6 md:size-10" />
       </div>
     )
   }
 
   if (media?.type === MEDIA_TYPES.AUDIO) {
     return (
-      <div className="flex h-16 w-24 items-center justify-center rounded-lg bg-gray-200 md:h-38 md:w-full">
-        <Music className="size-6 text-gray-400 md:size-10" />
+      <div className="bg-panel-hover flex h-16 w-24 items-center justify-center rounded-lg md:h-38 md:w-full">
+        <Music className="text-muted size-6 md:size-10" />
       </div>
     )
   }
 
   return (
-    <div className="flex h-16 w-24 items-center justify-center rounded-lg bg-gray-200 md:h-38 md:w-full">
-      <ImageOff className="size-6 text-gray-400 md:size-10" />
+    <div className="bg-panel-hover flex h-16 w-24 items-center justify-center rounded-lg md:h-38 md:w-full">
+      <ImageOff className="text-muted size-6 md:size-10" />
     </div>
   )
 }
@@ -90,10 +90,10 @@ const ResultModalAnswers = () => {
   ]
 
   return (
-    <div className="flex flex-col border-b border-gray-100 md:flex-row">
-      <div className="flex shrink-0 flex-row items-center gap-4 border-b border-gray-100 bg-gray-50 p-4 md:w-66 md:flex-col md:justify-center md:border-r md:border-b-0">
+    <div className="border-line flex flex-col border-b md:flex-row">
+      <div className="border-line bg-canvas flex shrink-0 flex-row items-center gap-4 border-b p-4 md:w-66 md:flex-col md:justify-center md:border-r md:border-b-0">
         <MediaPreview media={questionResult.media} />
-        <div className="flex items-center gap-1.5 text-xs text-gray-500">
+        <div className="text-muted flex items-center gap-1.5 text-xs">
           <Clock className="size-3.5" />
           <span>
             {questionResult.time}
@@ -103,7 +103,7 @@ const ResultModalAnswers = () => {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 overflow-hidden px-4 py-3 md:gap-2 md:px-5 md:py-4">
-        <p className="text-md mb-1 font-semibold text-gray-800">
+        <p className="text-md text-foreground mb-1 font-semibold">
           {questionResult.question}
         </p>
 
@@ -119,14 +119,14 @@ const ResultModalAnswers = () => {
                 {row.answerLabel}
               </div>
             ) : (
-              <div className="flex size-6 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-white">
-                <X className="size-3 text-gray-400" />
+              <div className="border-line bg-panel flex size-6 shrink-0 items-center justify-center rounded-md border">
+                <X className="text-muted size-3" />
               </div>
             )}
 
             <span
               className={clsx("min-w-0 flex-1 truncate text-sm font-medium", {
-                "text-gray-400": !row.color,
+                "text-muted": !row.color,
               })}
             >
               {row.label}
@@ -146,7 +146,7 @@ const ResultModalAnswers = () => {
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
-              <span className="text-center text-sm font-semibold text-gray-600">
+              <span className="text-muted text-center text-sm font-semibold">
                 {row.count}
               </span>
             </div>

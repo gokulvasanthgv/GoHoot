@@ -1,4 +1,6 @@
 import AlertDialog from "@razzia/web/components/AlertDialog"
+import QuizCover from "@razzia/web/components/QuizCover"
+import Input from "@razzia/web/components/Input"
 import Button from "@razzia/web/components/Button"
 import { createGame } from "@razzia/web/features/manager/queries"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
@@ -27,6 +29,7 @@ const ConfigSelectQuizz = () => {
     onError: (error: Error) => toast.error(t(error.message)),
   })
   const { quizz: quizzList } = useConfig()
+  const [search, setSearch] = useState("")
   const [selected, setSelected] = useState<string | null>(null)
   const { t } = useTranslation()
 
@@ -50,8 +53,11 @@ const ConfigSelectQuizz = () => {
     }
   }
 
-  const compatible = quizzList.filter((q) => !q.incompatible)
-  const incompatible = quizzList.filter((q) => q.incompatible)
+  const visible = quizzList.filter((q) =>
+    q.subject.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()),
+  )
+  const compatible = visible.filter((q) => !q.incompatible)
+  const incompatible = visible.filter((q) => q.incompatible)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -68,25 +74,35 @@ const ConfigSelectQuizz = () => {
           onConfirm={handleSubmit}
         />
       )}
+      <Input
+        className="mb-4 min-h-11 w-full shrink-0"
+        aria-label={t("manager:quizz.search")}
+        placeholder={t("manager:quizz.search")}
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
       <div className="min-h-0 flex-1 space-y-4 overflow-auto p-0.5">
         {compatible.length > 0 && (
-          <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {compatible.map((quizz) => (
               <button
                 key={quizz.id}
-                className="flex w-full items-center justify-between rounded-md p-3 outline outline-gray-300"
+                aria-pressed={selected === quizz.id}
+                className="border-line bg-panel hover:bg-panel-muted aria-pressed:border-accent-ink aria-pressed:ring-accent-ink flex w-full min-w-0 flex-col items-stretch gap-4 rounded-2xl border p-3 text-left transition-colors aria-pressed:ring-2"
                 onClick={handleSelect(quizz.id)}
               >
-                {quizz.subject}
-
+                <QuizCover />
+                <span className="min-w-0 text-lg font-bold [overflow-wrap:anywhere]">
+                  {quizz.subject}
+                </span>
                 <div
                   className={clsx(
-                    "size-5 rounded p-0.5 outline outline-offset-3 outline-gray-300",
+                    "outline-line size-5 rounded p-0.5 outline outline-offset-3",
                     selected === quizz.id && "bg-primary border-primary/80",
                   )}
                 >
                   {selected === quizz.id && (
-                    <Check className="size-full stroke-4 text-white" />
+                    <Check className="text-on-primary size-full stroke-4" />
                   )}
                 </div>
               </button>
@@ -106,7 +122,7 @@ const ConfigSelectQuizz = () => {
                 onClick={handleSelect(quizz.id)}
               >
                 <div className="text-left">
-                  <p className="font-medium text-gray-800">{quizz.subject}</p>
+                  <p className="text-foreground font-medium">{quizz.subject}</p>
                   <p className="text-[10px] text-red-500">
                     Warning: Options exceed 65 characters.
                   </p>
@@ -127,8 +143,13 @@ const ConfigSelectQuizz = () => {
           </div>
         )}
 
+        {quizzList.length > 0 && !visible.length && (
+          <p className="text-muted py-8 text-center">
+            {t("manager:quizz.noMatches")}
+          </p>
+        )}
         {!quizzList.length && (
-          <div className="my-8 text-center text-gray-500">
+          <div className="text-muted my-8 text-center">
             <p>{t("manager:quizz.notFound")}</p>
             <p className="text-sm">{t("manager:quizz.pleaseCreate")}</p>
           </div>

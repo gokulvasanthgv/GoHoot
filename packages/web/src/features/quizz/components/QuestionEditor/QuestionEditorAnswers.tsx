@@ -1,3 +1,4 @@
+import AnswerShape from "@razzia/web/features/game/components/AnswerShape"
 import { MAX_ANSWER_LENGTH } from "@razzia/common/constants"
 import {
   ANSWERS_COLORS,
@@ -29,7 +30,7 @@ const QuestionEditorAnswers = () => {
               solutions: undefined,
             })
           }
-          className="mt-2 min-h-11 rounded-lg bg-white px-3 py-2 font-semibold ring-1 ring-red-200 hover:bg-red-100"
+          className="bg-panel mt-2 min-h-11 rounded-lg px-3 py-2 font-semibold ring-1 ring-red-200 hover:bg-red-100"
         >
           {t("quizz:answerLength.removeUnusedOptions")}
         </button>
@@ -99,7 +100,7 @@ const QuestionEditorAnswers = () => {
   return (
     <div className="@container z-10 flex min-w-0 flex-col gap-3">
       <div className="flex items-center justify-between gap-2 px-1">
-        <div className="rounded-lg bg-white px-2 py-1 text-sm font-semibold text-gray-500">
+        <div className="bg-panel text-muted rounded-lg px-2 py-1 text-sm font-semibold">
           {answersList.length}
           {t("quizz:answersCountSuffix")}
         </div>
@@ -108,7 +109,7 @@ const QuestionEditorAnswers = () => {
             aria-label={t("quizz:answerLength.removeLastOption")}
             onClick={removeAnswer}
             disabled={answersList.length <= 2 || isTrueOrFalse}
-            className="flex size-11 items-center justify-center rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-40 lg:size-8"
+            className="bg-panel-hover text-foreground hover:bg-panel-hover flex size-11 items-center justify-center rounded-lg disabled:opacity-40 lg:size-8"
           >
             <Minus className="size-4" />
           </button>
@@ -116,7 +117,7 @@ const QuestionEditorAnswers = () => {
             aria-label={t("quizz:answerLength.addOption")}
             onClick={addAnswer}
             disabled={answersList.length >= 7 || isTrueOrFalse}
-            className="flex size-11 items-center justify-center rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-40 lg:size-8"
+            className="bg-panel-hover text-foreground hover:bg-panel-hover flex size-11 items-center justify-center rounded-lg disabled:opacity-40 lg:size-8"
           >
             <Plus className="size-4" />
           </button>
@@ -160,7 +161,13 @@ const QuestionEditorAnswers = () => {
                   htmlFor={inputId}
                   className="flex size-7 shrink-0 items-center justify-center rounded-md bg-black/20 text-sm font-bold text-white md:size-8 md:text-base"
                 >
-                  <span aria-hidden="true">{optionLabel}</span>
+                  <span aria-hidden="true">
+                    {isPuzzle ? (
+                      optionLabel
+                    ) : (
+                      <AnswerShape index={i} className="size-5" />
+                    )}
+                  </span>
                   <span className="sr-only">
                     {t("quizz:answerLength.optionLabel", {
                       option: optionLabel,
@@ -209,7 +216,7 @@ const QuestionEditorAnswers = () => {
                     className={clsx(
                       "flex size-11 shrink-0 items-center justify-center rounded-full border-2 transition-colors lg:size-7",
                       isSelected
-                        ? "border-white bg-white text-green-600"
+                        ? "bg-panel border-white text-green-600"
                         : "border-white/60 bg-transparent",
                     )}
                   >
@@ -220,7 +227,7 @@ const QuestionEditorAnswers = () => {
               {isTooLong && (
                 <p
                   id={`${inputId}-error`}
-                  className="flex items-start gap-2 rounded-lg bg-white px-3 py-2 text-xs leading-relaxed font-semibold text-red-800"
+                  className="bg-panel flex items-start gap-2 rounded-lg px-3 py-2 text-xs leading-relaxed font-semibold text-red-800"
                 >
                   <span
                     aria-hidden="true"

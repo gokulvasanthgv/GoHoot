@@ -16,7 +16,9 @@
     "notFound": "Nessun quiz trovato",
     "pleaseCreate": "Per favore crea prima un quiz",
     "pleaseSelect": "Per favore seleziona un quiz",
-    "startGame": "Inizia il gioco"
+    "startGame": "Inizia il gioco",
+    "search": "Cerca quiz",
+    "noMatches": "Nessun quiz corrisponde alla ricerca."
   },
   "result": {
     "delete": "Elimina risultato",

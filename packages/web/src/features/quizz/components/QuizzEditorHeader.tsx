@@ -1,5 +1,6 @@
 import { authFetch } from "@razzia/web/lib/api"
 import { EVENTS } from "@razzia/common/constants"
+import { ThemeToggle } from "@razzia/web/components/Theme"
 import Button from "@razzia/web/components/Button"
 import {
   useEvent,
@@ -206,12 +207,12 @@ const QuizzEditorHeader = () => {
   })
 
   return (
-    <header className="sticky top-0 z-30 flex shrink-0 items-center gap-2 border-b border-gray-200 bg-white p-2 shadow-sm sm:px-4">
+    <header className="border-line bg-panel sticky top-0 z-30 flex shrink-0 items-center gap-2 border-b p-2 shadow-sm sm:px-4">
       <Button
         type="button"
         aria-label={t("common:exit")}
         title={t("common:exit")}
-        className="min-h-11 min-w-11 shrink-0 bg-gray-100 px-2 text-base text-gray-700 hover:bg-gray-200 lg:px-3"
+        className="bg-panel-muted text-foreground hover:bg-panel-hover min-h-11 min-w-11 shrink-0 px-2 text-base lg:px-3"
         onClick={() => navigate({ to: "/manager" })}
       >
         <ArrowLeft className="size-5" aria-hidden="true" />
@@ -219,7 +220,7 @@ const QuizzEditorHeader = () => {
       </Button>
       <textarea
         rows={2}
-        className="field-sizing-content max-h-20 min-h-11 min-w-0 flex-1 resize-none rounded-lg border border-gray-300 px-2 py-2 text-base leading-snug font-semibold [overflow-wrap:anywhere] text-gray-900 outline-none focus:border-indigo-500 lg:max-w-96 lg:px-3"
+        className="border-line text-foreground focus:border-primary field-sizing-content max-h-20 min-h-11 min-w-0 flex-1 resize-none rounded-lg border px-2 py-2 text-base leading-snug font-semibold [overflow-wrap:anywhere] outline-none lg:max-w-96 lg:px-3"
         value={subject}
         onChange={(event) =>
           setSubject(event.target.value.replace(/[\r\n]+/gu, " "))
@@ -233,20 +234,20 @@ const QuizzEditorHeader = () => {
           <button
             aria-label="Quiz Settings"
             title="Quiz Settings"
-            className="grid size-11 shrink-0 place-items-center rounded-lg border border-gray-200 bg-gray-100 text-gray-700 hover:bg-gray-200 lg:ml-auto"
+            className="border-line bg-panel-muted text-foreground hover:bg-panel-hover grid size-11 shrink-0 place-items-center rounded-lg border lg:ml-auto"
             type="button"
           >
             <Settings className="size-5" aria-hidden="true" />
           </button>
         </Dialog.Trigger>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60" />
           <Dialog.Content
             aria-describedby={undefined}
-            className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
+            className="border-line bg-panel fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border shadow-2xl"
           >
-            <Dialog.Title className="flex shrink-0 items-center gap-2.5 border-b border-gray-100 px-4 py-3 text-lg font-bold text-gray-900 sm:px-6">
-              <Settings className="size-5 text-indigo-600" aria-hidden="true" />
+            <Dialog.Title className="border-line text-foreground flex shrink-0 items-center gap-2.5 border-b px-4 py-3 text-lg font-bold sm:px-6">
+              <Settings className="text-accent-ink size-5" aria-hidden="true" />
               Quiz Settings
             </Dialog.Title>
 
@@ -254,7 +255,7 @@ const QuizzEditorHeader = () => {
               <div className="space-y-1.5">
                 <label
                   htmlFor="quiz-wallpaper-url"
-                  className="block text-sm font-semibold text-gray-700"
+                  className="text-foreground block text-sm font-semibold"
                 >
                   Quiz Wallpaper
                 </label>
@@ -265,9 +266,9 @@ const QuizzEditorHeader = () => {
                     value={wallpaper || ""}
                     onChange={(e) => setWallpaper(e.target.value)}
                     placeholder="Wallpaper image URL..."
-                    className="min-h-11 min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-2 text-base text-gray-700 outline-none focus:border-indigo-500"
+                    className="border-line bg-panel text-foreground focus:border-primary min-h-11 min-w-0 flex-1 rounded-lg border px-2 text-base outline-none"
                   />
-                  <label className="flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-indigo-50 px-3 text-sm font-semibold text-indigo-700 focus-within:ring-2 focus-within:ring-indigo-500 hover:bg-indigo-100">
+                  <label className="bg-accent-soft text-on-accent focus-within:ring-primary hover:bg-accent-soft flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-semibold focus-within:ring-2">
                     {isUploadingWallpaper ? "Uploading..." : "Upload"}
                     <input
                       type="file"
@@ -281,7 +282,7 @@ const QuizzEditorHeader = () => {
                 </div>
                 {wallpaper &&
                   mediaUrlValidator.safeParse(wallpaper).success && (
-                    <div className="relative overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+                    <div className="border-line bg-panel-muted relative overflow-hidden rounded-lg border">
                       <img
                         src={wallpaper}
                         alt="Quiz wallpaper"
@@ -293,7 +294,7 @@ const QuizzEditorHeader = () => {
                           "quizz:editor.removeWallpaper",
                           "Remove wallpaper",
                         )}
-                        className="absolute top-1 right-1 grid size-11 place-items-center rounded-lg bg-slate-950/80 text-white"
+                        className="bg-solid/80 absolute top-1 right-1 grid size-11 place-items-center rounded-lg text-white"
                         onClick={() => setWallpaper("")}
                       >
                         <X className="size-5" aria-hidden="true" />
@@ -305,7 +306,7 @@ const QuizzEditorHeader = () => {
               <div className="space-y-1.5">
                 <label
                   htmlFor="quiz-music-url"
-                  className="block text-sm font-semibold text-gray-700"
+                  className="text-foreground block text-sm font-semibold"
                 >
                   Background Music
                 </label>
@@ -316,9 +317,9 @@ const QuizzEditorHeader = () => {
                     value={audio || ""}
                     onChange={(e) => setAudio(e.target.value)}
                     placeholder="Background music URL..."
-                    className="min-h-11 min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-2 text-base text-gray-700 outline-none focus:border-indigo-500"
+                    className="border-line bg-panel text-foreground focus:border-primary min-h-11 min-w-0 flex-1 rounded-lg border px-2 text-base outline-none"
                   />
-                  <label className="flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-indigo-50 px-3 text-sm font-semibold text-indigo-700 focus-within:ring-2 focus-within:ring-indigo-500 hover:bg-indigo-100">
+                  <label className="bg-accent-soft text-on-accent focus-within:ring-primary hover:bg-accent-soft flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-semibold focus-within:ring-2">
                     {isUploadingAudio ? "Uploading..." : "Upload"}
                     <input
                       type="file"
@@ -333,7 +334,7 @@ const QuizzEditorHeader = () => {
               </div>
               <Button
                 type="button"
-                className="min-h-11 w-full border border-gray-200 bg-gray-100 px-3 py-2 text-base text-gray-700 hover:bg-gray-200 lg:hidden"
+                className="border-line bg-panel-muted text-foreground hover:bg-panel-hover min-h-11 w-full border px-3 py-2 text-base lg:hidden"
                 onClick={handleSetGlobalTimer}
               >
                 <Timer className="size-4 shrink-0" aria-hidden="true" />
@@ -341,11 +342,11 @@ const QuizzEditorHeader = () => {
               </Button>
             </div>
 
-            <div className="flex shrink-0 justify-end border-t border-gray-100 px-4 py-3 sm:px-6">
+            <div className="border-line flex shrink-0 justify-end border-t px-4 py-3 sm:px-6">
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="min-h-11 rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                  className="bg-primary text-on-primary hover:bg-primary min-h-11 rounded-lg px-5 py-2 text-sm font-semibold"
                 >
                   Done
                 </button>
@@ -356,14 +357,15 @@ const QuizzEditorHeader = () => {
       </Dialog.Root>
       <Button
         type="button"
-        className="hidden min-h-11 border border-gray-200 bg-gray-100 px-4 py-2 text-base text-gray-700 hover:bg-gray-200 lg:block"
+        className="border-line bg-panel-muted text-foreground hover:bg-panel-hover hidden min-h-11 border px-4 py-2 text-base lg:block"
         onClick={handleSetGlobalTimer}
       >
         Set Global Timer
       </Button>
+      <ThemeToggle />
       <Button
         type="button"
-        className="min-h-11 shrink-0 bg-indigo-600 px-3 py-2 text-base lg:px-4"
+        className="bg-primary min-h-11 shrink-0 px-3 py-2 text-base lg:px-4"
         onClick={handleSave}
       >
         {t("common:save")}

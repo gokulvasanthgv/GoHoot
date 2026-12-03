@@ -1,4 +1,4 @@
-import background from "@razzia/web/assets/background.png"
+import AbstractBackground from "@razzia/web/components/AbstractBackground"
 import QuestionEditor from "@razzia/web/features/quizz/components/QuestionEditor"
 import QuizzEditorHeader from "@razzia/web/features/quizz/components/QuizzEditorHeader"
 import QuizzEditorSidebar from "@razzia/web/features/quizz/components/QuizzEditorSidebar"
@@ -38,12 +38,8 @@ const QuizzEditorLayout = () => {
   }
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-gray-50 lg:h-dvh">
-      <img
-        src={background}
-        alt=""
-        className="pointer-events-none fixed inset-0 hidden size-full object-cover lg:block"
-      />
+    <div className="bg-canvas relative flex min-h-dvh flex-col lg:h-dvh">
+      <AbstractBackground />
       <QuizzEditorHeader />
       <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row lg:overflow-hidden">
         <nav
@@ -56,11 +52,11 @@ const QuizzEditorLayout = () => {
             aria-expanded={questionsOpen}
             aria-controls="quiz-question-list"
             onClick={() => setQuestionsOpen(!questionsOpen)}
-            className="flex min-h-11 min-w-0 flex-1 scroll-mt-24 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-800"
+            className="border-line bg-panel text-foreground flex min-h-11 min-w-0 flex-1 scroll-mt-24 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-semibold"
           >
             <List className="size-4 shrink-0" aria-hidden="true" />
             <span>{t("quizz:editor.questions")}</span>
-            <span className="shrink-0 text-gray-500 tabular-nums">
+            <span className="text-muted shrink-0 tabular-nums">
               {currentIndex + 1}/{questions.length}
             </span>
             {hasWarnings && (
@@ -83,7 +79,7 @@ const QuizzEditorLayout = () => {
             aria-label={t("quizz:editor.previousQuestion")}
             disabled={currentIndex === 0}
             onClick={() => goToQuestion(currentIndex - 1)}
-            className="grid min-h-11 w-11 shrink-0 place-items-center rounded-lg border border-gray-200 bg-white text-gray-700 disabled:opacity-40"
+            className="border-line bg-panel text-foreground grid min-h-11 w-11 shrink-0 place-items-center rounded-lg border disabled:opacity-40"
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
@@ -92,7 +88,7 @@ const QuizzEditorLayout = () => {
             aria-label={t("quizz:editor.nextQuestion")}
             disabled={currentIndex === questions.length - 1}
             onClick={() => goToQuestion(currentIndex + 1)}
-            className="grid min-h-11 w-11 shrink-0 place-items-center rounded-lg border border-gray-200 bg-white text-gray-700 disabled:opacity-40"
+            className="border-line bg-panel text-foreground grid min-h-11 w-11 shrink-0 place-items-center rounded-lg border disabled:opacity-40"
           >
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>

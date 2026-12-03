@@ -61,7 +61,7 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
     <section className="conductor-compact:shrink-0 conductor-compact:basis-auto conductor-compact:py-3 relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-2">
       <GameMusic />
       <div className="conductor-compact:mb-4 conductor-compact:w-full conductor-compact:max-w-lg conductor-compact:flex-row conductor-compact:items-center conductor-compact:gap-2 mb-10 flex flex-col-reverse items-center gap-3 md:flex-row md:items-stretch">
-        <div className="conductor-compact:min-w-0 conductor-compact:flex-1 conductor-compact:flex-col conductor-compact:items-start conductor-compact:px-3 conductor-compact:py-2.5 flex flex-col items-center justify-center rounded-xl bg-white px-6 py-4 md:flex-row">
+        <div className="conductor-compact:min-w-0 conductor-compact:flex-1 conductor-compact:flex-col conductor-compact:items-start conductor-compact:px-3 conductor-compact:py-2.5 bg-panel flex flex-col items-center justify-center rounded-xl px-6 py-4 md:flex-row">
           <div className="min-w-0">
             <p className="conductor-compact:text-sm text-2xl font-bold">
               {t("game:joinInstruction")}
@@ -71,7 +71,7 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
             </p>
           </div>
 
-          <div className="conductor-compact:mx-0 conductor-compact:my-1.5 conductor-compact:h-px conductor-compact:w-full my-4 h-0.5 w-full bg-gray-300 md:mx-4 md:h-full md:w-0.5" />
+          <div className="conductor-compact:mx-0 conductor-compact:my-1.5 conductor-compact:h-px conductor-compact:w-full bg-panel-hover my-4 h-0.5 w-full md:mx-4 md:h-full md:w-0.5" />
 
           <div className="min-w-0">
             <p className="conductor-compact:text-sm text-2xl font-bold">
@@ -88,7 +88,7 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
             <button
               type="button"
               aria-label={t("game:expandQrCode", "Enlarge join QR code")}
-              className="group conductor-compact:size-[clamp(5rem,24vw,7rem)] relative flex size-40 shrink-0 rounded-xl bg-white p-2"
+              className="group conductor-compact:size-[clamp(5rem,24vw,7rem)] bg-panel relative flex size-40 shrink-0 rounded-xl p-2"
             >
               <QRCodeSVG
                 className="size-full"
@@ -110,17 +110,17 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
             <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70" />
             <Dialog.Content
               aria-describedby={undefined}
-              className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-1.5rem)] max-w-[calc(100%-1.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 overflow-y-auto rounded-2xl bg-white p-3 sm:p-4"
+              className="bg-panel fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-1.5rem)] max-w-[calc(100%-1.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 overflow-y-auto rounded-2xl p-3 sm:p-4"
             >
               <div className="flex w-full items-center justify-between gap-2">
-                <Dialog.Title className="text-lg font-bold text-gray-900">
+                <Dialog.Title className="text-foreground text-lg font-bold">
                   {t("game:joinQrCode", "Join by QR code")}
                 </Dialog.Title>
                 <Dialog.Close asChild>
                   <button
                     type="button"
                     aria-label={t("game:closeQrCode", "Close join QR code")}
-                    className="grid size-11 shrink-0 place-items-center rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    className="bg-panel-muted text-foreground hover:bg-panel-hover grid size-11 shrink-0 place-items-center rounded-lg"
                   >
                     <X className="size-5" aria-hidden="true" />
                   </button>
@@ -135,12 +135,12 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
         </Dialog.Root>
       </div>
 
-      <h2 className="conductor-compact:mb-2 conductor-compact:text-2xl mb-4 text-center text-4xl font-bold text-white drop-shadow-lg">
+      <h2 className="conductor-compact:mb-2 conductor-compact:text-2xl text-foreground mb-4 text-center text-4xl font-bold">
         {t(text)}
       </h2>
 
-      <div className="conductor-compact:mb-3 conductor-compact:px-3 conductor-compact:py-1.5 mb-6 flex items-center justify-center rounded-lg bg-black/65 px-6 py-3">
-        <span className="conductor-compact:text-base text-2xl font-bold text-white drop-shadow-md">
+      <div className="conductor-compact:mb-3 conductor-compact:px-3 conductor-compact:py-1.5 bg-panel-muted mb-6 flex items-center justify-center rounded-xl px-6 py-3">
+        <span className="conductor-compact:text-base text-foreground text-2xl font-bold">
           {t("game:playersJoined")}
           {totalPlayers}
         </span>
@@ -151,7 +151,7 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
           <button
             type="button"
             key={player.id}
-            className="bg-primary conductor-compact:min-h-11 conductor-compact:px-3 conductor-compact:py-1.5 conductor-compact:text-base max-w-full rounded-xl px-4 py-3 text-3xl font-bold [overflow-wrap:anywhere] text-white drop-shadow-sm hover:line-through hover:decoration-3"
+            className="bg-primary conductor-compact:min-h-11 conductor-compact:px-3 conductor-compact:py-1.5 conductor-compact:text-base text-on-primary max-w-full rounded-xl px-4 py-3 text-3xl font-bold [overflow-wrap:anywhere] drop-shadow-sm hover:line-through hover:decoration-3"
             onClick={handleKick(player.id)}
           >
             {player.username}

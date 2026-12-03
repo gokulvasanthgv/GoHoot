@@ -48,7 +48,7 @@ const AnswerDistribution = ({ answers, responses, puzzle }: Props) => {
                 className={clsx("relative min-h-1 w-full rounded-t-lg", color)}
                 style={{ height: `${(count / maximum) * 100}%` }}
               >
-                <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 rounded-md bg-slate-950 px-2 py-0.5 text-base font-extrabold text-white sm:text-xl">
+                <span className="bg-solid absolute bottom-full left-1/2 mb-1 -translate-x-1/2 rounded-md px-2 py-0.5 text-base font-extrabold text-white sm:text-xl">
                   {count}
                 </span>
               </div>

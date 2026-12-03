@@ -51,5 +51,7 @@
     "order": "Ordena las opciones",
     "slide": "Diapositiva",
     "quiz": "Opción múltiple"
-  }
+  },
+  "readyToPlay": "¿Listo para jugar?",
+  "joinNextQuiz": "Únete a tu próximo cuestionario."
 }

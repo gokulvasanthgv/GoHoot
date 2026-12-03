@@ -28,7 +28,7 @@ const QuestionEditor = () => {
           aria-expanded={settingsOpen}
           aria-controls="question-settings"
           onClick={() => setExpanded(settingsOpen ? null : "settings")}
-          className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-gray-200 bg-white px-2 py-2 text-left text-sm font-semibold text-gray-800"
+          className="border-line bg-panel text-foreground flex min-h-11 min-w-0 items-center gap-2 rounded-lg border px-2 py-2 text-left text-sm font-semibold"
         >
           <SlidersHorizontal className="size-4 shrink-0" aria-hidden="true" />
           <span>{t("quizz:editor.settings")}</span>
@@ -46,12 +46,12 @@ const QuestionEditor = () => {
           aria-expanded={mediaOpen}
           aria-controls="question-media"
           onClick={() => setExpanded(mediaOpen ? null : "media")}
-          className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-gray-200 bg-white px-2 py-2 text-left text-sm font-semibold text-gray-800 lg:hidden"
+          className="border-line bg-panel text-foreground flex min-h-11 min-w-0 items-center gap-2 rounded-lg border px-2 py-2 text-left text-sm font-semibold lg:hidden"
         >
           <Image className="size-4 shrink-0" aria-hidden="true" />
           <span>{t("quizz:editor.media")}</span>
           {currentQuestion.media?.url && (
-            <span className="size-2 shrink-0 rounded-full bg-indigo-600" />
+            <span className="bg-primary size-2 shrink-0 rounded-full" />
           )}
           <ChevronDown
             className={clsx(

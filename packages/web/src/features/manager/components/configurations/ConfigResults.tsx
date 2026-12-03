@@ -48,14 +48,14 @@ const ConfigResults = () => {
         {results.map((r) => (
           <div
             key={r.id}
-            className="flex w-full items-center justify-between rounded-md px-3 py-2.5 outline outline-gray-300"
+            className="outline-line flex w-full items-center justify-between rounded-md px-3 py-2.5 outline"
           >
             <button
               className="min-w-0 flex-1 text-left"
               onClick={handleOpen(r.id)}
             >
               <p className="truncate font-medium">{r.subject}</p>
-              <p className="text-xs text-gray-400">
+              <p className="text-muted text-xs">
                 {formatDate(r.date)} -{" "}
                 {t("manager:result.playerCount", { count: r.playerCount })}
                 {r.mode &&
@@ -79,7 +79,7 @@ const ConfigResults = () => {
         ))}
 
         {results.length === 0 && (
-          <p className="my-8 text-center text-gray-500">
+          <p className="text-muted my-8 text-center">
             {t("manager:result.none")}
           </p>
         )}

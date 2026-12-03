@@ -2,6 +2,6 @@
     <style name="Theme.GoHoot" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:windowBackground">#1B130D</item>
+        <item name="android:windowBackground">#20263D</item>
     </style>
 </resources>
